@@ -1,332 +1,256 @@
-"use client";
-
-import { motion,AnimatePresence } from "framer-motion";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { initTracking } from "@/lib/tracking";
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.55, delay: i * 0.1, ease: "easeOut" as const },
-  }),
-};
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { FaqAccordion } from "@/components/FaqAccordion";
+import { PageTracker } from "@/components/PageTracker";
+import { BRAND } from "@/lib/site-config";
 
 const PRINCIPLES = [
   {
     index: "01",
-    title: "Systems First",
-    body: "Every engagement begins at the infrastructure layer. We design the foundation before writing a single line of application code. Unstable ground produces unstable software.",
+    title: "Systems Before Surface",
+    body: "Every engagement starts at the data and infrastructure boundary. We model failure domains, latency budgets, and tenant isolation before writing application routes so reliability is structural rather than patched on.",
   },
   {
     index: "02",
-    title: "Precision Over Speed",
-    body: "We operate in high-stakes enterprise environments where outages are expensive. We move deliberately, test exhaustively, and deploy with surgical confidence.",
+    title: "Zero Friction Delivery",
+    body: "True to our motto—Zero Friction. Infinite Scale.—we replace opaque agency handoffs with direct engineer-to-founder communication, automated CI/CD checks, and scoped 48-hour architecture briefs.",
   },
   {
     index: "03",
-    title: "Opacity is Failure",
-    body: "Every architecture decision is documented, justified, and handed over. We build systems our clients understand, own, and can operate independently.",
+    title: "Transparent Ownership",
+    body: "Every schema, cloud template, and operational runbook is documented in plain English and committed directly to your repositories. Your internal engineering team owns and understands everything we ship.",
   },
   {
     index: "04",
     title: "Scale by Design",
-    body: "We refuse to retrofit scalability. Capacity planning, fault tolerance, and horizontal scaling are architectural requirements from day one — never afterthoughts.",
+    body: "From Figit Table QR ordering during a busy Friday dinner rush to multi-region B2B SaaS workloads, capacity planning, rate limiting, and horizontal scaling are designed from day one.",
   },
 ];
 
 const VALUES = [
-    {label: "Reliability", description: "99.99% uptime is a baseline, not a goal."},
-    {label: "Ownership", description: "We treat your infrastructure as our own."},
-    {label: "Clarity", description: "Plain language. No vendor-speak. No obscuring."},
-    {label: "Velocity", description: "Rigour that doesn't sacrifice delivery cadence."},
-    {label: "Security", description: "Hardened from the start. Audited continuously."},
-    {label: "Partnership", description: "Long engagements. Deep alignment. Shared outcomes."},
+  {
+    label: "Reliability",
+    description:
+      "Multi-AZ architectures and automated health checks engineered toward 99.99% target availability.",
+  },
+  {
+    label: "Global Remote-First",
+    description:
+      "Async-first collaboration across time zones serving B2B operators and hospitality teams worldwide.",
+  },
+  {
+    label: "Clarity",
+    description:
+      "Direct technical documentation with zero vendor lock-in or inflated consulting jargon.",
+  },
+  {
+    label: "Velocity",
+    description:
+      "Disciplined 4-to-8-week MVP cadences backed by strict TypeScript, automated testing, and observability.",
+  },
+  {
+    label: "Security",
+    description:
+      "TLS 1.3 transport, signed table sessions, least-privilege IAM, and privacy-by-default analytics.",
+  },
+  {
+    label: "Product Craft",
+    description:
+      "We build and operate Figit Table ourselves, applying real production lessons to every client engagement.",
+  },
 ];
 
-// ─── FAQ Item ──────────────────────────────────────────────────────────────────
-function FAQItem({ question, answer, index }: { question: string; answer: string; index: number }) {
-  const [isOpen, setIsOpen] = useState(false);
-  return (
-    <motion.div
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: "-50px" }}
-      variants={fadeUp}
-      custom={index}
-      className="border border-border rounded-2xl bg-card/80 backdrop-blur-xl overflow-hidden transition-all duration-300 hover:border-primary/40"
-    >
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="flex w-full items-center justify-between p-6 text-left focus:outline-none cursor-pointer"
-        aria-expanded={isOpen}
-      >
-        <h3 className="text-sm font-semibold text-foreground">{question}</h3>
-        <motion.span 
-          animate={{ rotate: isOpen ? 180 : 0 }}
-          transition={{ duration: 0.25, ease: "easeOut" }}
-          className="text-muted-foreground ml-4 font-mono select-none text-lg leading-none shrink-0"
-        >
-          {isOpen ? "−" : "+"}
-        </motion.span>
-      </button>
-      <AnimatePresence initial={false}>
-        {isOpen && (
-          <motion.div
-            key="content"
-            initial={{ opacity: 0, height: 0, scale: 0.98 }}
-            animate={{ opacity: 1, height: "auto", scale: 1 }}
-            exit={{ opacity: 0, height: 0, scale: 0.98 }}
-            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="overflow-hidden"
-          >
-            <div className="px-6 pb-6 pt-1">
-              <p className="text-sm leading-relaxed text-muted-foreground font-light">
-                {answer}
-              </p>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.div>
-  );
-}
+const ABOUT_FAQS = [
+  {
+    question: "Who is Figit and when was the company founded?",
+    answer:
+      "Figit is a global remote-first B2B technology and software engineering company founded in 2026. Guided by our motto, Zero Friction. Infinite Scale., we deliver IaaS cloud infrastructure, multi-tenant SaaS engineering, custom web apps, workflow automation, MVP builds, technical SEO, and our flagship Figit Table QR ordering platform.",
+  },
+  {
+    question: "Where does Figit operate?",
+    answer:
+      "Figit operates globally with a distributed remote-first engineering model. We work directly with B2B startups, mid-market software teams, and restaurant or cafe operators worldwide without geographic restrictions.",
+  },
+  {
+    question: "What is Figit Table?",
+    answer:
+      "Figit Table is Figit's flagship QR code ordering system for restaurants and cafes. Guests scan a signed table QR code in their browser with no app download required, and confirmed orders stream directly to kitchen and counter workflows.",
+  },
+  {
+    question: "How quickly can Figit scope a new B2B project?",
+    answer:
+      "Once you submit your requirements through our contact page, our engineers review your workload constraints and return a written technical scope and preliminary architecture plan within 48 hours.",
+  },
+];
 
 export default function AboutPage() {
-    useEffect(() => initTracking("/about"), []);
-
   return (
     <main className="min-h-screen">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 pt-32 pb-24 space-y-28">
-
-        {/* ── Editorial Hero ──────────────────────────────────────────── */}
-        <motion.section
-          initial="hidden"
-          animate="visible"
-          variants={fadeUp}
-          custom={0}
-          className="max-w-3xl"
-        >
-          <p className="font-mono text-[10px] tracking-[0.35em] text-muted-foreground uppercase mb-5">
-            About the Agency
+      <PageTracker path="/about" />
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 pt-28 sm:pt-32 pb-24 space-y-20">
+        {/* ── Hero ────────────────────────────────────────────────────── */}
+        <section className="max-w-3xl">
+          <Breadcrumbs
+            items={[
+              { name: "Home", path: "/" },
+              { name: "About", path: "/about" },
+            ]}
+          />
+          <p className="font-mono text-xs tracking-[0.25em] text-muted-foreground uppercase mb-4">
+            About {BRAND.name} · {BRAND.motto}
           </p>
-          <h1 className="text-5xl sm:text-6xl font-extrabold tracking-tight leading-[1.05] text-foreground">
-            We Engineer What
-            <br />
-            <span className="text-muted-foreground">Others Inherit.</span>
+          <h1 className="font-extrabold tracking-tight text-foreground">
+            FIGIT — Global B2B Engineering Built for Zero Friction and Infinite
+            Scale.
           </h1>
-            <motion.div
-                initial="hidden"
-                animate="visible"
-                transition={{ duration: 0.2,ease: "easeOut" }}
-                className={"relative backdrop-blur-lg border border-border rounded-2xl p-4 mt-6 bg-card/60"}>
-          <p className="m text-lg leading-relaxed text-muted-foreground font-light max-w-2xl">
-              We are a digital infrastructure and software agency. We don't build
-            websites — we architect the operational backbone of organisations
-            that demand reliability, scale, and precision at every layer of
-            their digital stack.
-          </p>
-          </motion.div>
-          <div className="mt-8 h-px w-24 bg-border" />
-        </motion.section>
+          <div className="rounded-2xl border border-border bg-card/80 backdrop-blur-xl p-5 sm:p-6 mt-6 space-y-3">
+            <p className="text-base sm:text-lg leading-relaxed text-foreground-secondary">
+              Founded in {BRAND.foundingYear}, {BRAND.name} is a global
+              remote-first B2B technology company architecting cloud
+              infrastructure, multi-tenant SaaS platforms, custom web software,
+              and automated operational workflows.
+            </p>
+            <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
+              Alongside client engineering, we build and operate{" "}
+              <Link
+                href="/figit-table"
+                className="text-foreground underline underline-offset-4 hover:text-primary"
+              >
+                Figit Table
+              </Link>
+              , our secure QR code ordering system for restaurants and cafes.
+              Building our own commercial SaaS product keeps our engineering
+              team grounded in real-world latency, security, and uptime
+              requirements.
+            </p>
+          </div>
+        </section>
 
         {/* ── Stats strip ─────────────────────────────────────────────── */}
-        <motion.section
-          initial="hidden"
-          animate="visible"
-          variants={fadeUp}
-          custom={1}
-          className="grid grid-cols-2 sm:grid-cols-4 gap-px border border-border rounded-2xl overflow-hidden"
+        <section
+          aria-label="Company benchmarks"
+          className="grid grid-cols-2 sm:grid-cols-4 gap-px border border-border rounded-2xl overflow-hidden bg-border"
         >
           {[
-            { val: "2025",    label: "Founded" },
-            { val: "10+",     label: "Enterprise Clients" },
-            { val: "99.99%",  label: "Avg. Uptime SLA" },
-            { val: "< 48h",   label: "Onboarding SLA" },
+            { val: String(BRAND.foundingYear), label: "Founded" },
+            { val: "Worldwide", label: "Remote-First Delivery" },
+            { val: "99.99%", label: "Target Uptime SLA" },
+            { val: "< 48h", label: "Technical Scope SLA" },
           ].map((s) => (
             <div
               key={s.label}
-              className="flex flex-col items-center justify-center gap-1
-                         bg-card/80 backdrop-blur-xl px-6 py-10"
+              className="flex flex-col items-center justify-center gap-1 bg-card/90 backdrop-blur-xl px-4 py-8"
             >
-              <span className="text-2xl font-bold text-foreground font-mono tracking-tight">
+              <span className="text-xl sm:text-2xl font-bold text-foreground font-mono tracking-tight">
                 {s.val}
               </span>
-              <span className="text-[10px] font-mono tracking-[0.25em] text-muted-foreground uppercase text-center">
+              <span className="text-xs font-mono tracking-wider text-muted-foreground uppercase text-center">
                 {s.label}
               </span>
             </div>
           ))}
-        </motion.section>
+        </section>
 
         {/* ── Engineering Philosophy ───────────────────────────────────── */}
-        <section>
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={fadeUp}
-            custom={0}
-            className="mb-10"
-          >
-            <p className="font-mono text-[10px] tracking-[0.35em] text-muted-foreground uppercase mb-3">
+        <section className="space-y-8">
+          <div className="space-y-2">
+            <p className="font-mono text-xs tracking-[0.25em] text-muted-foreground uppercase">
               Engineering Philosophy
             </p>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
-              Principles We Build On.
+            <h2 className="font-bold tracking-tight text-foreground">
+              Principles Behind Every Build
             </h2>
-          </motion.div>
+          </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            {PRINCIPLES.map((p, i) => (
-              <motion.div
+            {PRINCIPLES.map((p) => (
+              <div
                 key={p.index}
-                custom={i}
-                initial="hidden"
-                animate="visible"
-                variants={fadeUp}
-                className="group relative rounded-2xl border border-border
-                           bg-card/80 backdrop-blur-xl p-6 space-y-3
-                           transition-all duration-500 hover:border-primary/40 hover:bg-card"
+                className="rounded-2xl border border-border bg-card/80 backdrop-blur-xl p-6 space-y-3 hover:border-primary/40 transition-colors"
               >
-                <div className="absolute inset-x-0 top-0 h-px bg-transparent group-hover:bg-primary/30 transition-all duration-500 rounded-t-2xl" />
-                <span className="font-mono text-[10px] tracking-[0.3em] text-muted-foreground uppercase">
+                <span className="font-mono text-xs tracking-[0.2em] text-muted-foreground uppercase">
                   [{p.index}]
                 </span>
-                <h3 className="text-base font-semibold text-foreground tracking-tight">
+                <h3 className="text-base font-semibold text-foreground">
                   {p.title}
                 </h3>
-                <p className="text-sm leading-relaxed text-muted-foreground font-light">
+                <p className="text-sm leading-relaxed text-muted-foreground">
                   {p.body}
                 </p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </section>
 
-        {/* ── Values ──────────────────────────────────────────────────── */}
-        <section>
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={fadeUp}
-            custom={0}
-            className="mb-10"
-          >
-            <p className="font-mono text-[10px] tracking-[0.35em] text-muted-foreground uppercase mb-3">
-              Core Values
+        {/* ── Core Values ──────────────────────────────────────────────── */}
+        <section className="space-y-8">
+          <div className="space-y-2">
+            <p className="font-mono text-xs tracking-[0.25em] text-muted-foreground uppercase">
+              Delivery Standards
             </p>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
-              The Standard We Hold.
+            <h2 className="font-bold tracking-tight text-foreground">
+              How Our Remote-First Teams Operate
             </h2>
-          </motion.div>
+          </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {VALUES.map((v, i) => (
-              <motion.div
+            {VALUES.map((v) => (
+              <div
                 key={v.label}
-                custom={i}
-                initial="hidden"
-                animate="visible"
-                variants={fadeUp}
-                className="rounded-2xl border border-border bg-card/60 backdrop-blur-xl px-5 py-5
-                           hover:border-primary/40 hover:bg-card transition-all duration-400 group"
+                className="rounded-2xl border border-border bg-card/70 backdrop-blur-xl p-5 space-y-2 hover:border-primary/40 transition-colors"
               >
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="w-1 h-1 rounded-full bg-muted-foreground group-hover:bg-primary transition-colors duration-300" aria-hidden="true" />
-                  <h3 className="text-sm font-semibold text-foreground tracking-tight">
-                    {v.label}
-                  </h3>
-                </div>
-                <p className="text-xs leading-relaxed text-muted-foreground font-light pl-3">
+                <h3 className="text-sm font-semibold text-foreground">
+                  {v.label}
+                </h3>
+                <p className="text-xs sm:text-sm leading-relaxed text-muted-foreground">
                   {v.description}
                 </p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </section>
 
-        {/* ── CTA ─────────────────────────────────────────────────────── */}
-        <motion.section
-          initial="hidden"
-          animate="visible"
-          variants={fadeUp}
-          custom={2}
-          className="relative rounded-2xl border border-border bg-card/80
-                     backdrop-blur-xl p-8 sm:p-12 flex flex-col sm:flex-row
-                     items-start sm:items-center justify-between gap-6 overflow-hidden"
-        >
-          <span className="absolute top-0 left-0 w-4 h-4 border-t border-l border-border rounded-tl-2xl" />
-          <span className="absolute top-0 right-0 w-4 h-4 border-t border-r border-border rounded-tr-2xl" />
-          <span className="absolute bottom-0 left-0 w-4 h-4 border-b border-l border-border rounded-bl-2xl" />
-          <span className="absolute bottom-0 right-0 w-4 h-4 border-b border-r border-border rounded-br-2xl" />
-          <div className="space-y-2 max-w-lg">
-            <p className="font-mono text-[10px] tracking-[0.3em] text-muted-foreground uppercase">
-              Work with us
+        {/* ── CTA ──────────────────────────────────────────────────────── */}
+        <section className="rounded-2xl border border-border bg-card/85 backdrop-blur-xl p-8 sm:p-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div className="space-y-2 max-w-xl">
+            <p className="font-mono text-xs tracking-[0.22em] text-muted-foreground uppercase">
+              Partner With Figit
             </p>
             <h2 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">
-              Ready to architect something resilient?
+              Ready to build without operational friction?
             </h2>
-            <p className="text-sm text-muted-foreground font-light leading-relaxed">
-              Share your infrastructure brief. We'll return a technical scope
-              document and preliminary architecture diagram within 48 hours.
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Review our{" "}
+              <Link
+                href="/services"
+                className="text-foreground underline underline-offset-4 hover:text-primary"
+              >
+                B2B engineering services
+              </Link>{" "}
+              or submit your architecture brief to receive a written technical
+              plan within 48 hours.
             </p>
           </div>
           <Link
             href="/contact"
-            className="shrink-0 inline-flex items-center gap-2 px-7 py-3.5 rounded-xl
-                       bg-primary text-primary-foreground text-sm font-semibold tracking-wide
-                       transition-all duration-300 hover:bg-primary-hover hover:scale-105 active:scale-95
-                       shadow-md"
+            className="shrink-0 inline-flex items-center justify-center min-h-[44px] px-7 py-3 rounded-xl bg-primary text-primary-foreground text-sm font-semibold tracking-wide transition-colors hover:bg-primary-hover shadow-md"
           >
-            Open a Project
-            <span aria-hidden="true">→</span>
+            Start a Project
           </Link>
-        </motion.section>
-
-        {/* ── FAQ Section ──────────────────────────────────────────────── */}
-        <section>
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: false, margin: "-50px" }}
-            variants={fadeUp}
-            custom={0}
-            className="mb-10 max-w-3xl"
-          >
-            <p className="font-mono text-[10px] tracking-[0.35em] text-muted-foreground uppercase mb-3">
-              Common Questions
-            </p>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
-              Frequently Asked Questions
-            </h2>
-          </motion.div>
-
-          <div className="flex flex-col gap-4 max-w-3xl">
-            <FAQItem
-              index={1}
-              question="Who is Figit ?"
-              answer="Figit  is a digital infrastructure and software agency. We specialize in engineering high-reliability foundational systems for enterprise clients."
-            />
-            <FAQItem
-              index={2}
-              question="Where is Figit  located?"
-              answer="We operate globally with a remote-first engineering team, providing high-availability infrastructure design to organizations around the world."
-            />
-            <FAQItem
-              index={3}
-              question="What industries does Figit  serve?"
-              answer="We work with high-stakes enterprise environments across various sectors, particularly those that require resilient, scalable architectures that cannot fail."
-            />
-            <FAQItem
-              index={4}
-              question="What makes Figit  different from other IT agencies?"
-              answer="We prioritize systems first, building scalable foundations before writing application code. We offer precision over speed and maintain strict transparency in our architecture decisions."
-            />
-          </div>
         </section>
 
+        {/* ── SSR FAQ Section ──────────────────────────────────────────── */}
+        <section className="max-w-3xl space-y-8">
+          <div className="space-y-2">
+            <p className="font-mono text-xs tracking-[0.25em] text-muted-foreground uppercase">
+              Common Questions
+            </p>
+            <h2 className="font-bold tracking-tight text-foreground">
+              Frequently Asked Questions
+            </h2>
+          </div>
+          <FaqAccordion items={ABOUT_FAQS} />
+        </section>
       </div>
     </main>
   );

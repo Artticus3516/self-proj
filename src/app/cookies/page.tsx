@@ -1,125 +1,166 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { useEffect } from "react";
-import { initTracking } from "@/lib/tracking";
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.55, delay: i * 0.1, ease: "easeOut" as const },
-  }),
-};
+import Link from "next/link";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { PageTracker } from "@/components/PageTracker";
+import { BRAND } from "@/lib/site-config";
 
 export default function CookiesPolicyPage() {
-  useEffect(() => initTracking("/cookies"), []);
-
   return (
     <main className="min-h-screen">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 pt-32 pb-24 space-y-16">
-        
-        {/* Header */}
-        <motion.section
-          initial="hidden"
-          animate="visible"
-          variants={fadeUp}
-          custom={0}
-          className="space-y-4"
-        >
-          <p className="font-mono text-[10px] tracking-[0.35em] text-muted-foreground uppercase">
-            Legal Compliance
+      <PageTracker path="/cookies" />
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 pt-28 sm:pt-32 pb-24 space-y-12">
+        <section className="space-y-4">
+          <Breadcrumbs
+            items={[
+              { name: "Home", path: "/" },
+              { name: "Cookie Policy", path: "/cookies" },
+            ]}
+          />
+          <p className="font-mono text-xs tracking-[0.25em] text-muted-foreground uppercase">
+            Legal &amp; Consent Controls
           </p>
-          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-foreground">
-            Cookie Policy
+          <h1 className="font-extrabold tracking-tight text-foreground">
+            FIGIT Cookie Policy
           </h1>
           <p className="text-sm text-muted-foreground font-mono">
-            Last Updated: July 9, 2026
+            Effective Date: December 18, 2026
           </p>
           <div className="h-px w-24 bg-border" />
-        </motion.section>
+        </section>
 
-        {/* Content Details */}
-        <motion.section
-          initial="hidden"
-          animate="visible"
-          variants={fadeUp}
-          custom={1}
-          className="space-y-10 backdrop-blur-xl py-10 border border-border rounded-xl px-12 text-muted-foreground font-light leading-relaxed text-sm"
-        >
-          <p className="text-base text-foreground font-normal">
-            This Cookie Policy explains how Figit  uses cookies and similar tracking technologies when you visit our website. It clarifies the distinction between first-party and third-party trackers, as well as the exact behaviors triggered when you accept or decline our tracking consent.
+        <section className="space-y-8 backdrop-blur-xl py-8 sm:py-10 border border-border rounded-2xl px-6 sm:px-10 bg-card/80 text-muted-foreground leading-relaxed text-sm sm:text-base">
+          <p className="text-foreground">
+            This Cookie Policy explains how {BRAND.name} uses essential browser
+            storage and optional consent-gated analytics cookies when you browse
+            our website or evaluate{" "}
+            <Link
+              href="/figit-table"
+              className="text-foreground underline underline-offset-4 hover:text-primary"
+            >
+              Figit Table
+            </Link>
+            .
           </p>
 
-          <div className="space-y-4">
-            <h2 className="text-lg font-semibold text-foreground font-mono uppercase tracking-wider">
-              1. What Are Cookies?
+          <div className="space-y-3">
+            <h2 className="text-lg font-semibold text-foreground">
+              1. What Technologies We Use
             </h2>
             <p>
-              Cookies are small text files stored on your browser or device when you visit a website. They are widely used to make websites function more efficiently and to provide analytics data to site operators.
+              Websites commonly store small pieces of state via HTTP cookies or
+              browser local storage. At {BRAND.name}, we strictly separate
+              essential preference storage from optional analytics measurement.
             </p>
           </div>
 
-          <div className="space-y-4">
-            <h2 className="text-lg font-semibold text-foreground font-mono uppercase tracking-wider">
-              2. First-Party vs. Third-Party Cookies
+          <div className="space-y-3">
+            <h2 className="text-lg font-semibold text-foreground">
+              2. Essential Storage vs. Consent-Gated Analytics
             </h2>
-            <p>
-              We divide tracking mechanisms into the following categories:
-            </p>
-            <ul className="list-disc pl-5 space-y-3">
+            <ul className="list-disc pl-5 space-y-2.5">
               <li>
-                <strong className="text-foreground">First-Party Trackers (System Essential):</strong> These are set directly by us. We use standard local storage keys (such as `cookie-consent`) to store your preferences (e.g. whether you accepted or declined tracking). These are required to respect your privacy selections and prevent the banner from reappearing on subsequent visits.
+                <strong className="text-foreground">
+                  Essential Preference Storage:
+                </strong>{" "}
+                We store the{" "}
+                <code className="text-foreground font-mono text-xs">
+                  cookie-consent
+                </code>{" "}
+                key and theme preference in{" "}
+                <code className="text-foreground font-mono text-xs">
+                  localStorage
+                </code>{" "}
+                so the site honors your privacy selection and visual mode
+                across page loads.
               </li>
               <li>
-                <strong className="text-foreground">Third-Party & Analytics Cookies:</strong> We do not inject unverified third-party scripts. Instead, we use custom tracking utilities that log anonymous site traffic (user-agent, page path, timestamps) to our secure server API endpoint (`/api/track`). This helps us monitor performance metrics and system load.
+                <strong className="text-foreground">
+                  Consent-Gated Google Analytics 4 (GA4):
+                </strong>{" "}
+                When a GA4 measurement ID is configured in our deployment
+                environment, GA4 scripts are only injected into the page after
+                you explicitly select &ldquo;Accept All&rdquo;. All GA4 tracking
+                is configured with IP anonymization enabled.
               </li>
             </ul>
           </div>
 
-          <div className="space-y-4">
-            <h2 className="text-lg font-semibold text-foreground font-mono uppercase tracking-wider">
-              3. Consent Choices: Accept vs. Decline
+          <div className="space-y-3">
+            <h2 className="text-lg font-semibold text-foreground">
+              3. Behavior of Accept vs. Reject
             </h2>
-            <p>
-              You are prompted to make a choice regarding cookie consent on your initial visit. Here is exactly what happens for each option:
-            </p>
             <div className="grid sm:grid-cols-2 gap-4">
-              <div className="rounded-xl border border-border bg-card/60 backdrop-blur-xl p-5 space-y-2">
-                <p className="font-mono font-bold text-foreground uppercase text-xs tracking-wider flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                  If You Choose "Accept"
+              <div className="rounded-xl border border-border bg-background/60 p-5 space-y-2">
+                <p className="font-mono font-bold text-foreground uppercase text-xs tracking-wider flex items-center gap-2">
+                  <span
+                    className="h-2 w-2 rounded-full bg-emerald-500"
+                    aria-hidden="true"
+                  />
+                  Accept All
                 </p>
-                <p className="text-xs text-muted-foreground">
-                  We write `cookie-consent=accepted` to your browser's local storage. This enables our traffic tracking module, allowing page-load events to trigger asynchronous POST payloads containing timestamps, page paths, and user-agents to `/api/track` to log visits.
+                <p className="text-xs sm:text-sm text-muted-foreground">
+                  Sets{" "}
+                  <code className="font-mono text-foreground">
+                    cookie-consent=accepted
+                  </code>{" "}
+                  in local storage, activates GA4 (when configured), and enables
+                  conversion event hooks such as demo requests and contact
+                  submissions.
                 </p>
               </div>
-              <div className="rounded-xl border border-border bg-card/60 backdrop-blur-xl p-5 space-y-2">
-                <p className="font-mono font-bold text-foreground uppercase text-xs tracking-wider flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-destructive" />
-                  If You Choose "Decline"
+
+              <div className="rounded-xl border border-border bg-background/60 p-5 space-y-2">
+                <p className="font-mono font-bold text-foreground uppercase text-xs tracking-wider flex items-center gap-2">
+                  <span
+                    className="h-2 w-2 rounded-full bg-destructive"
+                    aria-hidden="true"
+                  />
+                  Reject All (Decline)
                 </p>
-                <p className="text-xs text-muted-foreground">
-                  We write `cookie-consent=declined` to your browser's local storage to prevent the banner from reappearing. Absolutely no usage tracking data is captured, and no traffic log payloads are sent to our database.
+                <p className="text-xs sm:text-sm text-muted-foreground">
+                  Sets{" "}
+                  <code className="font-mono text-foreground">
+                    cookie-consent=declined
+                  </code>{" "}
+                  in local storage solely to remember your refusal. No GA4
+                  scripts load and no analytics events are emitted.
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="space-y-4">
-            <h2 className="text-lg font-semibold text-foreground font-mono uppercase tracking-wider">
-              4. Managing & Revoking Consent
+          <div className="space-y-3">
+            <h2 className="text-lg font-semibold text-foreground">
+              4. Updating or Revoking Consent
             </h2>
             <p>
-              You can revoke or modify your consent selections at any time. To clear your preferences and force the consent banner to show up again, click the trigger button in the footer or clear your browser's site cookies and local storage cache manually.
-            </p>
-            <p>
-              For any questions regarding our tracking mechanics, reach out to us at <span className="text-foreground hover:underline font-mono">privacy@Figit -art.vercel.app</span>.
+              You can reopen the consent banner at any time using the
+              &ldquo;Cookie Settings&rdquo; control in the site footer, or clear
+              site storage in your browser settings. For privacy questions,
+              contact{" "}
+              <a
+                href={`mailto:${BRAND.privacyEmail}`}
+                className="text-foreground underline underline-offset-4 font-mono"
+              >
+                {BRAND.privacyEmail}
+              </a>{" "}
+              or review our{" "}
+              <Link
+                href="/privacy"
+                className="text-foreground underline underline-offset-4 hover:text-primary"
+              >
+                Privacy Policy
+              </Link>{" "}
+              and{" "}
+              <Link
+                href="/terms"
+                className="text-foreground underline underline-offset-4 hover:text-primary"
+              >
+                Terms of Service
+              </Link>
+              .
             </p>
           </div>
-        </motion.section>
-
+        </section>
       </div>
     </main>
   );

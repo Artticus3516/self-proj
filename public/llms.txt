@@ -1,0 +1,33 @@
+# Figit
+
+> Zero Friction. Infinite Scale. Founded in 2026, Figit is a global remote-first B2B technology and software engineering company building IaaS cloud infrastructure, multi-tenant SaaS platforms, custom web applications, workflow automation, B2B MVPs, technical SEO/GEO/AEO systems, and Figit Table — a secure QR code ordering system for restaurants and cafes.
+
+## Core Pages
+
+- [Home](https://figit.co.in/): Figit overview, motto ("Zero Friction. Infinite Scale."), Figit Table spotlight, and B2B engineering services.
+- [Figit Table](https://figit.co.in/figit-table): Secure QR code ordering system for restaurants and cafes displaying table-scanned orders directly to kitchen and counter workflows (free live demo).
+- [Services](https://figit.co.in/services): IaaS cloud infrastructure, multi-tenant SaaS engineering, custom web development & interactive UI, workflow automation, MVP building, and technical SEO/GEO/AEO.
+- [About Figit](https://figit.co.in/about): Global remote-first B2B engineering philosophy, 2026 founding story, reliability SLAs, and delivery standards.
+- [Contact Figit](https://figit.co.in/contact): Request a scoped B2B architecture brief within 48 hours or book a free Figit Table QR ordering demo.
+- [Engineering Blog](https://figit.co.in/blog): Technical guides covering restaurant QR ordering, multi-tenant SaaS, MVP launches, IaaS reliability, automation, and technical SEO/GEO.
+
+## Figit Table Content Cluster
+
+- [Menuless Ordering for Cafes](https://figit.co.in/figit-table/menuless-ordering-for-cafes): How cafes eliminate paper menu friction and boost counter throughput with browser-based QR ordering.
+- [QR Ordering ROI & POS Workflow](https://figit.co.in/figit-table/qr-ordering-roi-and-pos-workflow): Quantifying table turnover gains, labor efficiency, and kitchen display synchronization.
+- [Secure QR Table Ordering Architecture](https://figit.co.in/figit-table/secure-qr-table-ordering-architecture): Signed table session tokens, tamper resistance, rate limiting, and encrypted order pipelines.
+
+## Engineering Blog Cluster
+
+- [QR Code Ordering System for Restaurants Guide](https://figit.co.in/blog/qr-code-ordering-system-for-restaurants-guide): End-to-end guide to deploying contactless table QR ordering in hospitality venues.
+- [Multi-Tenant SaaS Engineering Architecture](https://figit.co.in/blog/multi-tenant-saas-engineering-architecture): Tenant isolation patterns, PostgreSQL RLS, and resilient API boundaries for B2B SaaS.
+- [MVP Development for B2B Startups](https://figit.co.in/blog/mvp-development-for-b2b-startups): Shipping production-ready B2B MVPs in 4-8 weeks without accumulating architectural debt.
+- [High-Availability IaaS Cloud Infrastructure](https://figit.co.in/blog/iaas-cloud-infrastructure-high-availability): Multi-region failover, CI/CD pipelines, and 99.99% uptime engineering.
+- [Business Workflow Automation Guide](https://figit.co.in/blog/business-workflow-automation-guide): Eliminating manual operational bottlenecks with deterministic pipelines and event-driven automation.
+- [Technical SEO, GEO & AEO for B2B SaaS](https://figit.co.in/blog/technical-seo-geo-aeo-b2b-saas): Optimizing B2B software sites for search engines, AI answer engines, and LLM citations.
+
+## Legal & Trust
+
+- [Privacy Policy](https://figit.co.in/privacy): Global GDPR, CCPA, and DPDP Act 2023 data protection practices.
+- [Cookie Policy](https://figit.co.in/cookies): Essential storage and consent-gated analytics controls.
+- [Terms of Service](https://figit.co.in/terms): B2B software engineering, consulting, and Figit Table platform usage terms.

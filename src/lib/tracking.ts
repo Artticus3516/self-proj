@@ -1,29 +1,88 @@
 const CONSENT_KEY = "cookie-consent";
 
-/**
- * Records a page visit locally ONLY if the user has granted cookie consent.
- */
-export async function recordPageView(path: string): Promise<void> {
-    if (typeof window === "undefined") return; // Server-side guard
+type GtagFn = (
+  command: "config" | "event" | "js" | "consent",
+  targetOrEvent: string | Date,
+  params?: Record<string, string | number | boolean | undefined>
+) => void;
 
-    const consent = localStorage.getItem(CONSENT_KEY);
-    if (consent !== "accepted") return; // Strict enforcement — bail out if not explicitly granted
-
-    console.log(`[tracking] Page view recorded: ${path}`);
+declare global {
+  interface Window {
+    dataLayer?: unknown[];
+    gtag?: GtagFn;
+  }
 }
 
-/**
- * Initialises tracking on page load and also listens for the consent-granted event
- * (dispatched by CookieConsent.tsx) to capture the very first consented page view.
- */
+export function hasAnalyticsConsent(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    return window.localStorage.getItem(CONSENT_KEY) === "accepted";
+  } catch {
+    return false;
+  }
+}
+
+export function trackEvent(
+  eventName: string,
+  params?: Record<string, string | number | boolean | undefined>
+): void {
+  if (typeof window === "undefined") return;
+  if (!hasAnalyticsConsent()) return;
+
+  if (typeof window.gtag === "function") {
+    window.gtag("event", eventName, params);
+  }
+}
+
+export function trackContactSubmit(payload: {
+  requirement: string;
+  scale: string;
+}): void {
+  trackEvent("contact_submit", {
+    event_category: "lead_generation",
+    requirement: payload.requirement,
+    scale: payload.scale,
+  });
+}
+
+export function trackFigitTableDemoRequest(source: string): void {
+  trackEvent("figit_table_demo_request", {
+    event_category: "product_conversion",
+    product: "Figit Table",
+    source,
+  });
+}
+
+export function trackServiceCtaClick(serviceName: string, location: string): void {
+  trackEvent("service_cta_click", {
+    event_category: "engagement",
+    service_name: serviceName,
+    location,
+  });
+}
+
+export function trackNewsletterSubscribe(source: string): void {
+  trackEvent("newsletter_subscribe", {
+    event_category: "engagement",
+    source,
+  });
+}
+
+export async function recordPageView(path: string): Promise<void> {
+  if (typeof window === "undefined") return;
+  if (!hasAnalyticsConsent()) return;
+
+  const measurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+  if (measurementId && typeof window.gtag === "function") {
+    window.gtag("event", "page_view", {
+      page_path: path,
+    });
+  }
+}
+
 export function initTracking(path: string): () => void {
-    // Try to record immediately (will no-op if no consent)
-    void recordPageView(path);
-
-    // Listen for deferred consent on the same page
-    const handler = () => void recordPageView(path);
-    window.addEventListener("consent-granted", handler);
-
-    // Return cleanup function for useEffect
-    return () => window.removeEventListener("consent-granted", handler);
+  void recordPageView(path);
+  const handler = () => void recordPageView(path);
+  window.addEventListener("consent-granted", handler);
+  return () => window.removeEventListener("consent-granted", handler);
 }

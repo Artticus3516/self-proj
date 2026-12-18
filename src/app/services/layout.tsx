@@ -1,158 +1,71 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/site-config";
+import {
+  buildBreadcrumbJsonLd,
+  buildServicesJsonLd,
+  buildWebPageJsonLd,
+  serializeJsonLd,
+} from "@/lib/schema";
 
+const DESCRIPTION =
+  "Partner with Figit for IaaS cloud, multi-tenant SaaS engineering, custom web apps, MVP builds, automation, and technical SEO. Request a tech brief today.";
 
-
-export const metadata: Metadata = {
-  title: "Services",
-  description:
-    "Explore Figit 's enterprise IT services: custom SaaS development, Infrastructure as a Service (IaaS), cloud migration, DevOps automation, and digital transformation consulting. 99.99% uptime SLA.",
+export const metadata: Metadata = buildPageMetadata({
+  title: "B2B Tech Services: SaaS, IaaS, Automation & SEO | Figit",
+  description: DESCRIPTION,
+  path: "/services",
   keywords: [
-    "SaaS engineering services",
+    "B2B SaaS engineering services",
     "IaaS cloud infrastructure",
-    "digital transformation agency",
-    "DevOps automation services",
-    "enterprise IT consulting",
-    "cloud migration services",
-    "custom software development",
-    "high-availability hosting",
-    "CI/CD pipeline architecture",
-    "microservices containerization",
+    "custom web development",
+    "workflow automation services",
+    "B2B MVP development",
+    "technical SEO and GEO",
   ],
-  alternates: {
-    canonical: "https://Figit -art.vercel.app/services",
-  },
-  openGraph: {
-    type: "website",
-    title: "Services",
-    description:
-      "Custom SaaS development, Infrastructure as a Service, and digital transformation consulting for enterprise organisations. Built for systems that cannot fail.",
-    url: "https://Figit -art.vercel.app/services",
-    siteName: "Figit ",
-    locale: "en_US",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Services",
-    description:
-      "Custom SaaS development, Infrastructure as a Service, and digital transformation consulting for enterprise organisations.",
-    creator: "@Figit Agency",
-  },
-};
+});
 
-const serviceSchemaJsonLd = [
+const SERVICES_SCHEMA_DATA = [
   {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: "https://Figit -art.vercel.app",
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Services",
-        item: "https://Figit -art.vercel.app/services",
-      },
-    ],
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    provider: {
-      "@type": "Organization",
-      name: "Figit  IT Services",
-      url: "https://Figit -art.vercel.app",
-    },
-    serviceType: "Infrastructure as a Service (IaaS)",
-    name: "Infrastructure as a Service",
+    name: "Infrastructure as a Service (IaaS) & Cloud Architecture",
+    serviceType: "Cloud Infrastructure",
     description:
-      "Architect and provision resilient server topologies built for scale. High-availability clusters, custom DevOps pipelines, and enterprise-grade cloud architectures with 99.99% uptime SLA.",
-    areaServed: "Worldwide",
+      "Multi-region cloud topologies, Kubernetes containerization, CI/CD pipelines, load balancing, and 99.99% uptime SLA engineering.",
   },
   {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    provider: {
-      "@type": "Organization",
-      name: "Figit  IT Services",
-      url: "https://Figit -art.vercel.app",
-    },
-    serviceType: "SaaS Engineering",
-    name: "SaaS Engineering & Development",
+    name: "Multi-Tenant SaaS Engineering",
+    serviceType: "SaaS Development",
     description:
-      "End-to-end engineering of production-grade software platforms. Multi-tenant database schemas, real-time data pipelines, authentication systems, and performance optimization.",
-    areaServed: "Worldwide",
+      "Full-lifecycle B2B SaaS platforms with tenant-isolated PostgreSQL schemas, role-based access control, billing hooks, and real-time APIs.",
   },
   {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    provider: {
-      "@type": "Organization",
-      name: "Figit  IT Services",
-      url: "https://Figit -art.vercel.app",
-    },
-    serviceType: "Digital Transformation",
-    name: "Digital Transformation Consulting",
+    name: "Custom Web Development & Interactive UI",
+    serviceType: "Web Application Engineering",
     description:
-      "Migrate and modernize monolithic enterprise architectures into high-velocity cloud-native frameworks with zero downtime and zero data loss.",
-    areaServed: "Worldwide",
+      "Next.js App Router platforms, accessible design systems, WebGL interactive interfaces, and Core Web Vitals optimization.",
   },
   {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "What is Infrastructure as a Service (IaaS)?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Infrastructure as a Service (IaaS) is a cloud computing model where virtualised computing resources — servers, storage, and networking — are provisioned and managed remotely. Figit  designs high-availability IaaS clusters with custom DevOps pipelines, auto-scaling systems, and SOC 2 compliant security hardening.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "How does custom SaaS engineering work?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Custom SaaS engineering involves building scalable, multi-tenant software platforms from the ground up. Figit  handles the full lifecycle: multi-tenant database architecture, real-time data pipelines and APIs, authentication and authorisation systems, and performance optimisation for production scale.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "What does digital transformation include?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Digital transformation at Figit  means migrating legacy monolithic systems to cloud-native architectures. This includes microservices and containerisation, zero-downtime deployment strategies, cloud-native architecture redesign, and post-migration performance benchmarking.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "How long does a typical enterprise project take?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Project timelines vary by scope. Figit  onboards new projects in under 48 hours with a scoped architecture brief. MVP builds typically take 4-8 weeks, mid-market enterprise projects 3-6 months, and full-scale digital transformations 6-12 months. All projects include ongoing support and maintenance.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Do you provide ongoing maintenance and support?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes. All Figit  engagements include post-deployment support with a 99.99% uptime SLA. We provide continuous monitoring, security patching, performance optimisation, and scaling support as your business grows.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "What security standards does Figit  follow?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Figit  adheres to SOC 2 security standards. Every project includes security hardening, compliance audits, encrypted data transmission via TLS 1.3, and role-based access controls. We also support GDPR, CCPA, and India's DPDP Act 2023 compliance requirements.",
-        },
-      },
-    ],
+    name: "Business Workflow Automation",
+    serviceType: "Workflow Automation",
+    description:
+      "Event-driven operational pipelines linking CRM, ERP, billing, and customer order flows to eliminate manual handoffs.",
+  },
+  {
+    name: "B2B MVP Software Development",
+    serviceType: "MVP Engineering",
+    description:
+      "Production-grade initial B2B software releases delivered in 4 to 8 weeks on maintainable cloud architectures.",
+  },
+  {
+    name: "Technical SEO, GEO & AEO Engineering",
+    serviceType: "Search & AI Visibility Engineering",
+    description:
+      "Semantic HTML, schema.org JSON-LD, Core Web Vitals optimization, llms.txt indexing, and answer-engine content architecture.",
+  },
+  {
+    name: "Figit Table — QR Code Ordering System for Restaurants & Cafes",
+    serviceType: "Hospitality Ordering Software Service",
+    description:
+      "Turnkey contactless QR code and menuless table ordering service displaying customer orders directly on kitchen and counter displays. Free live demo available.",
   },
 ];
 
@@ -161,14 +74,37 @@ export default function ServicesLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services" },
+  ]);
+  const webPageJsonLd = buildWebPageJsonLd({
+    name: "B2B Tech Services: SaaS, IaaS, Automation & SEO | Figit",
+    path: "/services",
+    description: DESCRIPTION,
+  });
+  const servicesJsonLd = buildServicesJsonLd(SERVICES_SCHEMA_DATA);
+
   return (
     <>
-      {serviceSchemaJsonLd.map((schema, i) => (
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(breadcrumbJsonLd),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(webPageJsonLd),
+        }}
+      />
+      {servicesJsonLd.map((schema) => (
         <script
-          key={i}
+          key={schema.name}
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
+            __html: serializeJsonLd(schema),
           }}
         />
       ))}

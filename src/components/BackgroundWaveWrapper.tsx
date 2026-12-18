@@ -11,13 +11,22 @@ export default function BackgroundWaveWrapper() {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    // Delay loading the 3D canvas until the main thread is idle (drastically improves TTI)
-    if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
-      window.requestIdleCallback(() => setMounted(true));
-    } else {
-      const timer = setTimeout(() => setMounted(true), 1500);
-      return () => clearTimeout(timer);
+    if (typeof window === "undefined") return;
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReducedMotion) return;
+
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(() => setMounted(true), {
+        timeout: 2000,
+      });
+      return () => window.cancelIdleCallback(id);
     }
+
+    const timer = globalThis.setTimeout(() => setMounted(true), 1200);
+    return () => globalThis.clearTimeout(timer);
   }, []);
 
   if (!mounted) return null;

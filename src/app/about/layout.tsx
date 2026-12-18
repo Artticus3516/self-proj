@@ -1,71 +1,55 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/site-config";
+import {
+  buildBreadcrumbJsonLd,
+  buildWebPageJsonLd,
+  serializeJsonLd,
+} from "@/lib/schema";
 
+const DESCRIPTION =
+  "Founded in 2026, Figit is a global remote-first B2B tech company built on Zero Friction. Infinite Scale. Meet our engineers and review our delivery standards.";
 
-
-export const metadata: Metadata = {
-  title: "About Us",
-  description:
-    "Meet the team behind Figit . We are a digital infrastructure and software agency specializing in SaaS engineering, cloud architecture, DevOps automation, and enterprise web design with 99.99% uptime SLA.",
+export const metadata: Metadata = buildPageMetadata({
+  title: "About Figit | Global B2B Software & Cloud Engineering",
+  description: DESCRIPTION,
+  path: "/about",
   keywords: [
-    "about Figit ",
-    "IT services agency team",
-    "digital infrastructure company",
-    "enterprise software agency",
-    "cloud architecture experts",
+    "about Figit",
+    "global remote B2B tech company",
+    "Zero Friction Infinite Scale",
     "SaaS engineering team",
-    "DevOps automation specialists",
+    "cloud architecture specialists",
+    "Figit Table creators",
   ],
-  alternates: {
-    canonical: "https://Figit -art.vercel.app/about",
-  },
-  openGraph: {
-    type: "website",
-    title: "About Us",
-    description:
-      "We are a digital infrastructure and software agency. We architect the operational backbone of organisations that demand reliability, scale, and precision.",
-    url: "https://Figit -art.vercel.app/about",
-    siteName: "Figit ",
-    locale: "en_US",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "About Us",
-    description:
-      "We are a digital infrastructure and software agency. We architect the operational backbone of organisations that demand reliability, scale, and precision.",
-    creator: "@Figit Agency",
-  },
-};
-
-const breadcrumbJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    {
-      "@type": "ListItem",
-      position: 1,
-      name: "Home",
-      item: "https://Figit -art.vercel.app",
-    },
-    {
-      "@type": "ListItem",
-      position: 2,
-      name: "About",
-      item: "https://Figit -art.vercel.app/about",
-    },
-  ],
-};
+});
 
 export default function AboutLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "About", path: "/about" },
+  ]);
+  const webPageJsonLd = buildWebPageJsonLd({
+    name: "About Figit | Global B2B Software & Cloud Engineering",
+    path: "/about",
+    description: DESCRIPTION,
+  });
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c"),
+          __html: serializeJsonLd(breadcrumbJsonLd),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(webPageJsonLd),
         }}
       />
       {children}

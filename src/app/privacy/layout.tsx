@@ -1,54 +1,47 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/site-config";
+import {
+  buildBreadcrumbJsonLd,
+  buildWebPageJsonLd,
+  serializeJsonLd,
+} from "@/lib/schema";
 
+const DESCRIPTION =
+  "Read Figit's Privacy Policy covering GDPR, CCPA, and DPDP Act compliance. Learn how we protect data, honor consent choices, and process service inquiries.";
 
-
-export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description:
-    "Read Figit 's privacy policy. We are fully compliant with GDPR, CCPA, and India's DPDP Act 2023. Learn how we collect, process, and protect your data.",
-  alternates: {
-    canonical: "https://Figit -art.vercel.app/privacy",
-  },
-  openGraph: {
-    type: "website",
-    title: "Privacy Policy",
-    description:
-      "Figit 's privacy policy — GDPR, CCPA, and DPDP Act 2023 compliant data handling practices.",
-    url: "https://Figit -art.vercel.app/privacy",
-    siteName: "Figit ",
-  },
-};
-
-const breadcrumbJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    {
-      "@type": "ListItem",
-      position: 1,
-      name: "Home",
-      item: "https://Figit -art.vercel.app",
-    },
-    {
-      "@type": "ListItem",
-      position: 2,
-      name: "Privacy Policy",
-      item: "https://Figit -art.vercel.app/privacy",
-    },
-  ],
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Privacy Policy & Global Data Protection Rules | Figit",
+  description: DESCRIPTION,
+  path: "/privacy",
+});
 
 export default function PrivacyLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Privacy Policy", path: "/privacy" },
+  ]);
+  const webPageJsonLd = buildWebPageJsonLd({
+    name: "Privacy Policy & Global Data Protection Rules | Figit",
+    path: "/privacy",
+    description: DESCRIPTION,
+  });
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c"),
+          __html: serializeJsonLd(breadcrumbJsonLd),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(webPageJsonLd),
         }}
       />
       {children}

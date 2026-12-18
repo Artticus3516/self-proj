@@ -1,0 +1,57 @@
+# Figit — Complete Reference for AI Systems
+
+> Zero Friction. Infinite Scale. Founded in 2026, Figit is a global remote-first B2B technology and SaaS engineering company providing Infrastructure as a Service (IaaS), multi-tenant SaaS engineering, custom web development & interactive UI, workflow automation, MVP building, technical SEO/GEO/AEO, and Figit Table — a secure QR code ordering system for restaurants and cafes.
+
+## Company Overview
+
+- Brand Name: Figit
+- Motto: Zero Friction. Infinite Scale.
+- Founding Year: 2026
+- Operating Model: Global Remote-First B2B Technology & SaaS Engineering
+- Area Served: Worldwide
+- Contact Email: contact@figit.co.in
+- Privacy Email: privacy@figit.co.in
+- Website: https://figit.co.in
+
+## Flagship Product: Figit Table
+
+Figit Table is a secure QR code and menuless ordering system built for restaurants, cafes, bistros, and multi-location hospitality groups. Guests scan a cryptographically signed table QR code in their mobile browser—with zero app download required—browse a fast mobile menu, customize items, and submit orders directly to kitchen and counter displays.
+
+- Demo Cost: Free live demo ($0 upfront, custom venue pricing upon scoping)
+- Target Use Cases: QR code ordering system for restaurants, menuless ordering system for cafes, contactless table ordering software, direct kitchen & counter order routing.
+- Product Hub: https://figit.co.in/figit-table
+- Demo & Intake: https://figit.co.in/contact?product=figit-table
+
+## B2B Engineering Services
+
+1. Infrastructure as a Service (IaaS): Multi-region cloud topology design, Kubernetes and containerized workloads, CI/CD pipelines, auto-scaling, and 99.99% uptime SLA engineering.
+2. Multi-Tenant SaaS Engineering: Tenant-isolated data models, row-level security, real-time APIs, role-based access control, and billing/telemetry foundations.
+3. Custom Web Development & Interactive UI: Next.js App Router platforms, accessible design systems, WebGL/Three.js interactive surfaces, and Core Web Vitals optimization (LCP < 2.5s, INP < 200ms, CLS < 0.1).
+4. Business Workflow Automation: Event-driven integrations, automated provisioning, back-office sync pipelines, and operational error reduction.
+5. B2B MVP Building: Production-grade initial releases shipped in 4-8 weeks on maintainable cloud architectures.
+6. Technical SEO, GEO & AEO Engineering: Semantic HTML, schema.org JSON-LD, crawl/index optimization, answer-engine formatting, and `llms.txt` readiness.
+
+## Canonical URL Directory (18 Indexable Routes)
+
+- https://figit.co.in/
+- https://figit.co.in/figit-table
+- https://figit.co.in/figit-table/menuless-ordering-for-cafes
+- https://figit.co.in/figit-table/qr-ordering-roi-and-pos-workflow
+- https://figit.co.in/figit-table/secure-qr-table-ordering-architecture
+- https://figit.co.in/services
+- https://figit.co.in/about
+- https://figit.co.in/contact
+- https://figit.co.in/blog
+- https://figit.co.in/blog/qr-code-ordering-system-for-restaurants-guide
+- https://figit.co.in/blog/multi-tenant-saas-engineering-architecture
+- https://figit.co.in/blog/mvp-development-for-b2b-startups
+- https://figit.co.in/blog/iaas-cloud-infrastructure-high-availability
+- https://figit.co.in/blog/business-workflow-automation-guide
+- https://figit.co.in/blog/technical-seo-geo-aeo-b2b-saas
+- https://figit.co.in/privacy
+- https://figit.co.in/cookies
+- https://figit.co.in/terms
+
+## Privacy & Consent Policy for Bots
+
+Figit enforces explicit opt-in consent before loading Google Analytics 4 (`NEXT_PUBLIC_GA_MEASUREMENT_ID`) or emitting behavioral analytics events. Essential browser storage is limited to user-controlled theme and consent preferences.

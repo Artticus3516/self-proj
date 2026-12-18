@@ -1,37 +1,41 @@
-"use client";
-
 import Link from "next/link";
-import { motion } from "framer-motion";
 
 export default function NotFound() {
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center px-4">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="text-center space-y-6 max-w-md"
-      >
-        <span className="font-mono text-xs tracking-[0.35em] text-muted-foreground uppercase">
-          [ 404 ERROR ]
-        </span>
-        <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
-          System Offline (Page Not Found).
-        </h1>
-        <p className="text-sm text-muted-foreground font-light leading-relaxed">
-          The page you are looking for does not exist or has been moved to another coordinate.
+    <main className="min-h-screen flex flex-col items-center justify-center px-4 py-28">
+      <div className="text-center space-y-6 max-w-lg rounded-2xl border border-border bg-card/80 backdrop-blur-xl p-8 sm:p-12">
+        <p className="font-mono text-xs tracking-[0.3em] text-muted-foreground uppercase">
+          Error 404 — Route Not Found
         </p>
-        <div className="pt-4">
+        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-foreground">
+          Page Not Found
+        </h1>
+        <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+          The page you requested does not exist or has moved. Explore our B2B
+          engineering services, Figit Table QR code ordering system, or return
+          to the Figit homepage.
+        </p>
+        <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 px-7 py-3 rounded-full
-                       bg-primary text-primary-foreground text-sm font-semibold tracking-wide
-                       transition-all duration-300 hover:bg-primary-hover hover:scale-105 active:scale-95 shadow-md"
+            className="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-semibold tracking-wide transition-colors hover:bg-primary-hover shadow-sm"
           >
-            Return to Root
+            Return Home
+          </Link>
+          <Link
+            href="/figit-table"
+            className="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-xl border border-border bg-secondary text-secondary-foreground text-sm font-medium transition-colors hover:bg-muted"
+          >
+            Explore Figit Table
+          </Link>
+          <Link
+            href="/services"
+            className="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-xl border border-border bg-secondary text-secondary-foreground text-sm font-medium transition-colors hover:bg-muted"
+          >
+            View Services
           </Link>
         </div>
-      </motion.div>
+      </div>
     </main>
   );
 }

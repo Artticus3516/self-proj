@@ -1,52 +1,100 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { BRAND } from "@/lib/site-config";
 
-const FOOTER_LINKS = [
+const FOOTER_COLUMNS = [
   {
     heading: "Platform",
     links: [
-      { label: "Home",     href: "/" },
+      { label: "Home", href: "/" },
+      { label: "Figit Table", href: "/figit-table" },
       { label: "Services", href: "/services" },
-      { label: "About",    href: "/about" },
-      { label: "Contact",  href: "/contact" },
+      { label: "Engineering Blog", href: "/blog" },
+      { label: "About Figit", href: "/about" },
+      { label: "Contact", href: "/contact" },
     ],
   },
   {
-    heading: "Services",
+    heading: "Figit Table & Guides",
     links: [
-      { label: "IaaS Infrastructure",    href: "/services" },
-      { label: "SaaS Engineering",       href: "/services" },
-      { label: "Digital Transformation", href: "/services" },
-      { label: "DevOps Automation",      href: "/services" },
+      {
+        label: "Menuless Ordering for Cafes",
+        href: "/figit-table/menuless-ordering-for-cafes",
+      },
+      {
+        label: "QR Ordering ROI & POS Workflow",
+        href: "/figit-table/qr-ordering-roi-and-pos-workflow",
+      },
+      {
+        label: "Secure QR Table Architecture",
+        href: "/figit-table/secure-qr-table-ordering-architecture",
+      },
+      {
+        label: "Restaurant QR Ordering Guide",
+        href: "/blog/qr-code-ordering-system-for-restaurants-guide",
+      },
     ],
   },
   {
-    heading: "Legal",
+    heading: "Engineering & SEO",
+    links: [
+      {
+        label: "Multi-Tenant SaaS Architecture",
+        href: "/blog/multi-tenant-saas-engineering-architecture",
+      },
+      {
+        label: "MVP Development for Startups",
+        href: "/blog/mvp-development-for-b2b-startups",
+      },
+      {
+        label: "High-Availability IaaS Cloud",
+        href: "/blog/iaas-cloud-infrastructure-high-availability",
+      },
+      {
+        label: "Workflow Automation Guide",
+        href: "/blog/business-workflow-automation-guide",
+      },
+      {
+        label: "Technical SEO, GEO & AEO",
+        href: "/blog/technical-seo-geo-aeo-b2b-saas",
+      },
+    ],
+  },
+  {
+    heading: "Legal & Privacy",
     links: [
       { label: "Privacy Policy", href: "/privacy" },
-      { label: "Cookie Policy",  href: "/cookies" },
-      { label: "Terms of Use",   href: "/terms" },
+      { label: "Cookie Policy", href: "/cookies" },
+      { label: "Terms of Service", href: "/terms" },
       { label: "Cookie Settings", href: "#cookie-settings" },
     ],
   },
 ];
 
 export function Footer() {
-  const [year, setYear] = useState(2024);
-  useEffect(() => setYear(new Date().getFullYear()), []);
-
   return (
-    <footer className="border-t border-border bg-background-secondary text-foreground" role="contentinfo">
+    <footer
+      className="border-t border-border bg-background-secondary text-foreground"
+      role="contentinfo"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 py-14">
-
-        {/* Top section: brand + link columns */}
-        <div className="grid grid-cols-2 gap-10 sm:grid-cols-4 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
           {/* Brand block */}
-          <div className="col-span-2 sm:col-span-1 space-y-4">
-            <Link href="/" className="flex items-center gap-2.5 group" aria-label="Home">
-              <svg width="20" height="20" viewBox="0 0 40 40" fill="none" aria-hidden="true" className="text-foreground">
+          <div className="sm:col-span-2 lg:col-span-1 space-y-4">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2.5 group min-h-[44px]"
+              aria-label="Figit Home"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 40 40"
+                fill="none"
+                aria-hidden="true"
+                className="text-foreground"
+              >
                 <path
                   d="M20 2L38 20L20 38L2 20L20 2Z"
                   stroke="currentColor"
@@ -63,80 +111,78 @@ export function Footer() {
                 />
               </svg>
               <span className="text-sm font-semibold tracking-tight text-foreground group-hover:text-primary transition-colors">
-                Figit 
+                {BRAND.name}
               </span>
             </Link>
-            <p className="text-xs leading-relaxed text-muted-foreground font-light max-w-[180px]">
-              Digital infrastructure &amp; software engineering for enterprise organisations.
+            <p className="text-xs font-semibold text-foreground tracking-wide">
+              {BRAND.motto}
             </p>
-            <div className="flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
-              <span className="font-mono text-[10px] text-muted-foreground tracking-widest uppercase">
-                Systems Online
+            <p className="text-xs leading-relaxed text-muted-foreground max-w-[240px]">
+              Global remote-first B2B technology company engineering IaaS, SaaS,
+              web systems, workflow automation, and Figit Table QR ordering.
+            </p>
+            <div className="flex items-center gap-2">
+              <span
+                className="w-2 h-2 rounded-full bg-emerald-500"
+                aria-hidden="true"
+              />
+              <span className="font-mono text-xs text-muted-foreground tracking-wider uppercase">
+                Systems Online · Global
               </span>
             </div>
-            <div className="flex items-center gap-3 pt-2">
-              <a
-                href="https://twitter.com/Figit Agency"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Twitter / X"
-                className="text-muted-foreground hover:text-foreground transition-colors duration-200"
-              >
-                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                </svg>
-              </a>
-              <a
-                href="https://github.com/Figit Agency"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-                className="text-muted-foreground hover:text-foreground transition-colors duration-200"
-              >
-                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-                </svg>
-              </a>
-              <a
-                href="https://linkedin.com/company/Figit Agency"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="text-muted-foreground hover:text-foreground transition-colors duration-200"
-              >
-                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
-                </svg>
-              </a>
-            </div>
+            {BRAND.socialLinks.length > 0 && (
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                {BRAND.socialLinks.map((url) => (
+                  <a
+                    key={url}
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center min-h-[44px] py-2 text-xs text-muted-foreground hover:text-foreground underline underline-offset-4 transition-colors"
+                  >
+                    {url.includes("github")
+                      ? "GitHub"
+                      : url.includes("linkedin")
+                      ? "LinkedIn"
+                      : "X / Twitter"}
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Link columns */}
-          {FOOTER_LINKS.map((col) => (
-            <div key={col.heading} className="space-y-4">
-              <p className="font-mono text-[10px] tracking-[0.3em] text-muted-foreground uppercase">
+          {FOOTER_COLUMNS.map((col) => (
+            <div key={col.heading} className="space-y-2">
+              <p className="font-mono text-xs tracking-[0.2em] text-muted-foreground uppercase pb-1">
                 {col.heading}
               </p>
-              <ul className="space-y-2.5">
+              <ul className="space-y-0.5">
                 {col.links.map((l) => (
                   <li key={l.label}>
                     {l.href === "#cookie-settings" ? (
                       <button
+                        type="button"
                         data-testid="privacy-settings-btn"
                         onClick={(e) => {
                           e.preventDefault();
-                          localStorage.removeItem("cookie-consent");
-                          window.dispatchEvent(new CustomEvent("show-cookie-banner"));
+                          try {
+                            window.localStorage.removeItem("cookie-consent");
+                          } catch {
+                            // Ignore storage errors
+                          }
+                          window.dispatchEvent(
+                            new CustomEvent("show-cookie-banner")
+                          );
                         }}
-                        className="text-xs text-muted-foreground hover:text-foreground transition-colors duration-200 text-left cursor-pointer"
+                        className="min-h-[44px] inline-flex items-center py-2 text-xs text-muted-foreground hover:text-foreground transition-colors text-left cursor-pointer"
                       >
                         {l.label}
                       </button>
                     ) : (
                       <Link
                         href={l.href}
-                        className="text-xs text-muted-foreground hover:text-foreground transition-colors duration-200"
+                        className="min-h-[44px] inline-flex items-center py-2 text-xs text-muted-foreground hover:text-foreground transition-colors"
                       >
                         {l.label}
                       </Link>
@@ -148,19 +194,16 @@ export function Footer() {
           ))}
         </div>
 
-        {/* Divider */}
         <div className="h-px bg-border mb-6" />
 
-        {/* Bottom bar */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-          <p className="font-mono text-[10px] text-muted-foreground tracking-wide">
-            © {year} Figit . All rights reserved.
+          <p className="font-mono text-xs text-muted-foreground tracking-wide">
+            © {BRAND.foundingYear} {BRAND.name}. All rights reserved.
           </p>
-          <p className="font-mono text-[10px] text-muted-foreground tracking-wide">
-            Engineered for uptime. Built for scale.
+          <p className="font-mono text-xs text-muted-foreground tracking-wide">
+            {BRAND.motto}
           </p>
         </div>
-
       </div>
     </footer>
   );

@@ -1,58 +1,60 @@
+import {
+  buildArticleJsonLd,
+  buildBreadcrumbJsonLd,
+  serializeJsonLd,
+  type BreadcrumbItem,
+} from "@/lib/schema";
+
 interface BlogArticleSchemaProps {
   title: string;
   description: string;
+  path: string;
   datePublished: string;
-  dateModified?: string;
-  authorName?: string;
-  url: string;
-  image?: string;
+  dateModified: string;
+  authorName: string;
+  authorRole: string;
+  breadcrumbs: BreadcrumbItem[];
+  type?: "Article" | "BlogPosting";
 }
 
 export function BlogArticleSchema({
   title,
   description,
+  path,
   datePublished,
   dateModified,
-  authorName = "Figit  Engineering Team",
-  url,
-  image,
+  authorName,
+  authorRole,
+  breadcrumbs,
+  type = "Article",
 }: BlogArticleSchemaProps) {
-  const articleJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: title,
-    description: description,
-    datePublished: datePublished,
-    dateModified: dateModified || datePublished,
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": url,
-    },
-    url: url,
-    author: {
-      "@type": "Organization",
-      name: authorName,
-      url: "https://Figit -art.vercel.app",
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "Figit  IT Services",
-      url: "https://Figit -art.vercel.app",
-      logo: {
-        "@type": "ImageObject",
-        url: "https://Figit -art.vercel.app/logo.png",
-      },
-    },
-    ...(image ? { image: [image] } : {}),
-  };
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(breadcrumbs);
+  const articleJsonLd = buildArticleJsonLd({
+    title,
+    description,
+    path,
+    datePublished,
+    dateModified,
+    authorName,
+    authorRole,
+    type,
+  });
 
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{
-        __html: JSON.stringify(articleJsonLd).replace(/</g, "\\u003c"),
-      }}
-    />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(breadcrumbJsonLd),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(articleJsonLd),
+        }}
+      />
+    </>
   );
 }
 

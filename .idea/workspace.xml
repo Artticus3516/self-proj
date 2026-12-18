@@ -7,7 +7,62 @@
     <option name="selectedModelId" value="auto" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c1affc39-5af7-4b8d-b597-264d57310f17" name="Changes" comment="" />
+    <list default="true" id="c1affc39-5af7-4b8d-b597-264d57310f17" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/public/favicon.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/eslint.config.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/eslint.config.mjs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/next.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/next.config.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/playwright.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/playwright.config.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/llm.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/vercel.svg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/skills-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/skills-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/about/layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/about/layout.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/about/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/about/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/actions.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/admin/dashboard/blog-form.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/admin/dashboard/page.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/admin/login/actions.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/admin/login/page.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/admin/page.tsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/blog/layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/blog/layout.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/blog/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/blog/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/contact/actions.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/contact/layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/contact/layout.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/contact/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/contact/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/cookies/layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/cookies/layout.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/cookies/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/cookies/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/favicon.ico" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/globals.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/globals.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/layout.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/not-found.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/not-found.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/privacy/layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/privacy/layout.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/privacy/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/privacy/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/robots.txt/route.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/services/layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/services/layout.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/services/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/services/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/sitemap-1.xml/route.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/BackgroundWave.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/BackgroundWave.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/BackgroundWaveWrapper.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/BackgroundWaveWrapper.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/BlogArticleSchema.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/BlogArticleSchema.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/CookieConsent.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/CookieConsent.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/Footer.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/Footer.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/Navbar.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/Navbar.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/PreLoader.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/PreLoader.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/Switch.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/Switch.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/ThemeToggle.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/ThemeToggle.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/hero/DottedWave.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/hero/DottedWave.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/lib/database.types.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/lib/supabase/client.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/lib/supabase/middleware.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/lib/supabase/server.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/lib/supabase/supabase.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/lib/tracking.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/lib/tracking.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/proxy.ts" beforeDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -30,12 +85,71 @@
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;url&quot;: &quot;https://github.com/Artticus3516/self-proj.git&quot;,
-    &quot;accountId&quot;: &quot;cbdfd2f2-f520-436f-94c3-2b7dbcfb668b&quot;
+    &quot;accountId&quot;: &quot;7e3c0fdc-0bd1-4923-9dcb-8fabb12989d7&quot;
   }
 }</component>
   <component name="McpProjectServerCommands">
     <commands />
     <urls />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.985690087039081E-5" />
+      <entry key="MS500" value="0.11470498528892066" />
+      <entry key="S2" value="0.5819632672010683" />
+      <entry key="S5" value="0.8053009832507296" />
+      <entry key="S10" value="0.8973856379788622" />
+      <entry key="S30" value="0.9645536117131971" />
+      <entry key="S60" value="0.9821169032824947" />
+      <entry key="M2" value="0.9910181145135477" />
+      <entry key="M5" value="0.996429530857457" />
+      <entry key="M10" value="1.0038551030076144" />
+      <entry key="M15" value="1.0305499198374544" />
+      <entry key="M30" value="1.17759013066145" />
+      <entry key="H1" value="1.4218265846491063" />
+      <entry key="H2" value="1.649562872302425" />
+      <entry key="H4" value="1.8059727269832364" />
+      <entry key="D1" value="1.9646901291976366" />
+      <entry key="W1" value="1.994877743037927" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.0" />
+      <entry key="S60" value="1.0" />
+      <entry key="M2" value="1.0" />
+      <entry key="M5" value="1.0" />
+      <entry key="M10" value="1.0" />
+      <entry key="M15" value="1.0" />
+      <entry key="M30" value="1.0" />
+      <entry key="H1" value="1.0" />
+      <entry key="H2" value="1.0" />
+      <entry key="H4" value="1.0" />
+      <entry key="D1" value="1.0" />
+      <entry key="W1" value="1.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.004016177072802612" />
+      <entry key="MS500" value="0.3720973111067121" />
+      <entry key="S2" value="1.2071983143721752" />
+      <entry key="S5" value="1.620997619759653" />
+      <entry key="S10" value="1.7980688362267885" />
+      <entry key="S30" value="1.9296940375619485" />
+      <entry key="S60" value="1.9644569223354542" />
+      <entry key="M2" value="1.9821297209398914" />
+      <entry key="M5" value="1.9928600446530897" />
+      <entry key="M10" value="2.0020678920194928" />
+      <entry key="M15" value="2.029357598296583" />
+      <entry key="M30" value="2.1769928044621114" />
+      <entry key="H1" value="2.4215271042419224" />
+      <entry key="H2" value="2.6494127650812818" />
+      <entry key="H4" value="2.805897548853613" />
+      <entry key="D1" value="2.964677578572658" />
+      <entry key="W1" value="2.9948759495241397" />
+    </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 8
@@ -72,23 +186,30 @@
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
     "copilot.chat.legacySessionMetadata.migrated": "true",
-    "git-widget-placeholder": "main",
+    "git-widget-placeholder": "testing",
     "ignore.virus.scanning.warn.message": "true",
     "js.debugger.nextJs.config.created.client": "true",
     "js.debugger.nextJs.config.created.server": "true",
     "junie.onboarding.icon.badge.shown": "true",
-    "last_opened_file_path": "/home/hazel/WebstormProjects/self-proj",
+    "last_opened_file_path": "C:/Users/aarav/WebstormProjects/self-proj/src/app",
     "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
     "to.speed.mode.migration.done": "true",
-    "ts.external.directory.path": "C:\\Users\\aarav\\GitHub\\self-proj\\node_modules\\typescript\\lib",
+    "ts.external.directory.path": "C:\\Users\\aarav\\WebstormProjects\\self-proj\\node_modules\\typescript\\lib",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
   <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\aarav\WebstormProjects\self-proj\src\app" />
+      <recent name="C:\Users\aarav\WebstormProjects\self-proj\src\app\sitemap-1.xml" />
+      <recent name="C:\Users\aarav\WebstormProjects\self-proj\public" />
+    </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\aarav\GitHub\self-proj\src\lib\supabase" />
     </key>
@@ -111,7 +232,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-WS-262.10315.144" />
+        <option value="bundled-js-predefined-d6986cc7102b-9f26556bf277-JavaScript-WS-263.8311.213" />
       </set>
     </attachedChunks>
   </component>
@@ -126,6 +247,8 @@
       <workItem from="1785848861859" duration="16170000" />
       <workItem from="1791105919264" duration="4124000" />
       <workItem from="1791963759450" duration="38000" />
+      <workItem from="1797608205662" duration="1470000" />
+      <workItem from="1797617118627" duration="7579000" />
     </task>
     <servers />
   </component>
