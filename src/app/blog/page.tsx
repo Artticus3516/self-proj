@@ -33,7 +33,12 @@ export default function BlogPage() {
         dangerouslySetInnerHTML={{
           __html: serializeJsonLd(blogCollectionJsonLd),
         }}
-      />
+      /><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W74C8TN8"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+        </script>
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6 pt-28 sm:pt-32 pb-24 space-y-12">
         <section className="max-w-3xl space-y-4">
