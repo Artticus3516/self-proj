@@ -93,12 +93,7 @@ export default function FigitTablePage() {
         dangerouslySetInnerHTML={{
           __html: serializeJsonLd(productJsonLd),
         }}
-      /><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W74C8TN8"></script>
-      <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-      </script>
+      />
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6 pt-28 sm:pt-32 pb-24 space-y-20">
         {/* ── Hero Section ─────────────────────────────────────────────── */}

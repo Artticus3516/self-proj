@@ -46,12 +46,7 @@ export default function ContactLayout({
         dangerouslySetInnerHTML={{
           __html: serializeJsonLd(contactPageJsonLd),
         }}
-      /><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W74C8TN8"></script>
-      <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-      </script>
+      />
       {children}
     </>
   );

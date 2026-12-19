@@ -43,12 +43,7 @@ export default function TermsLayout({
         dangerouslySetInnerHTML={{
           __html: serializeJsonLd(webPageJsonLd),
         }}
-      /><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W74C8TN8"></script>
-        <script>
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-        </script>
+      />
       {children}
     </>
   );

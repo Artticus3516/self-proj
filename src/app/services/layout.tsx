@@ -92,12 +92,7 @@ export default function ServicesLayout({
         dangerouslySetInnerHTML={{
           __html: serializeJsonLd(breadcrumbJsonLd),
         }}
-      /><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W74C8TN8"></script>
-      <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-      </script>
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
