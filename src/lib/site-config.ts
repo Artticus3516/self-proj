@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://figit.co.in"
+  process.env.NEXT_PUBLIC_SITE_URL || "https://www.figit.co.in"
 )
   .replace(/\s+/g, "")
   .replace(/\/+$/, "");
