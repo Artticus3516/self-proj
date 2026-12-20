@@ -6,8 +6,34 @@ import * as THREE from "three";
 
 const SPACING = 0.45;
 
+const VERTEX_SHADER = `
+  uniform float uTime;
+  uniform float uPointSize;
+
+  void main() {
+    vec3 pos = position;
+    float waveX = sin(pos.x * 0.4 + uTime * 0.8) * 0.5;
+    float waveZ = cos(pos.z * 0.3 + uTime * 0.5) * 0.5;
+    float waveCombined = sin(pos.x * 0.2 + pos.z * 0.2 + uTime) * 1.2;
+    pos.y = waveX + waveZ + waveCombined;
+
+    vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+    gl_Position = projectionMatrix * mvPosition;
+    gl_PointSize = uPointSize * (1.0 / -mvPosition.z);
+  }
+`;
+
+const FRAGMENT_SHADER = `
+  uniform vec3 uColor;
+  uniform float uOpacity;
+
+  void main() {
+    gl_FragColor = vec4(uColor, uOpacity);
+  }
+`;
+
 export function DottedWave({ isLight }: { isLight?: boolean }) {
-  const pointsRef = useRef<THREE.Points>(null);
+  const materialRef = useRef<THREE.ShaderMaterial>(null);
   const [gridSize, setGridSize] = useState(40);
   const reducedMotionRef = useRef(false);
 
@@ -51,36 +77,35 @@ export function DottedWave({ isLight }: { isLight?: boolean }) {
     return pos;
   }, [gridSize]);
 
+  const uniforms = useMemo(
+    () => ({
+      uTime: { value: 0 },
+      uPointSize: { value: 48.0 },
+      uColor: { value: new THREE.Color(isLight ? "#000000" : "#ffffff") },
+      uOpacity: { value: isLight ? 0.55 : 0.65 },
+    }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    []
+  );
+
+  useEffect(() => {
+    if (!materialRef.current) return;
+    materialRef.current.uniforms.uColor.value.set(
+      isLight ? "#000000" : "#ffffff"
+    );
+    materialRef.current.uniforms.uOpacity.value = isLight ? 0.55 : 0.65;
+  }, [isLight]);
+
   useFrame((state) => {
-    if (reducedMotionRef.current) return;
-
-    const time = state.clock.getElapsedTime();
-    const currentPositions = pointsRef.current?.geometry.attributes.position
-      .array as Float32Array | undefined;
-
-    if (!currentPositions || currentPositions.length !== gridSize * gridSize * 3)
+    if (reducedMotionRef.current || document.hidden || !materialRef.current) {
       return;
-
-    let i = 0;
-    for (let x = 0; x < gridSize; x++) {
-      for (let z = 0; z < gridSize; z++) {
-        const px = (x - gridSize / 2) * SPACING;
-        const pz = (z - gridSize / 2) * SPACING;
-
-        const waveX = Math.sin(px * 0.4 + time * 0.8) * 0.5;
-        const waveZ = Math.cos(pz * 0.3 + time * 0.5) * 0.5;
-        const waveCombined = Math.sin(px * 0.2 + pz * 0.2 + time) * 1.2;
-
-        currentPositions[i * 3 + 1] = waveX + waveZ + waveCombined;
-        i++;
-      }
     }
 
-    pointsRef.current!.geometry.attributes.position.needsUpdate = true;
+    materialRef.current.uniforms.uTime.value = state.clock.getElapsedTime();
   });
 
   return (
-    <points ref={pointsRef}>
+    <points>
       <bufferGeometry key={gridSize}>
         <bufferAttribute
           attach="attributes-position"
@@ -90,13 +115,13 @@ export function DottedWave({ isLight }: { isLight?: boolean }) {
           args={[positions, 3]}
         />
       </bufferGeometry>
-      <pointsMaterial
-        key={isLight ? "light-mat" : "dark-mat"}
-        size={0.06}
-        color={isLight ? "#000000" : "#ffffff"}
+      <shaderMaterial
+        ref={materialRef}
+        vertexShader={VERTEX_SHADER}
+        fragmentShader={FRAGMENT_SHADER}
+        uniforms={uniforms}
         transparent
-        opacity={isLight ? 0.55 : 0.65}
-        sizeAttenuation={true}
+        depthWrite={false}
       />
     </points>
   );
