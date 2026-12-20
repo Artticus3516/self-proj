@@ -26,6 +26,7 @@ const geistMono = Geist_Mono({
 
 const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION?.trim();
 const bingVerification = process.env.NEXT_PUBLIC_BING_VERIFICATION?.trim();
+const gtmId = process.env.NEXT_PUBLIC_GTM_ID?.trim() || "GTM-W74C8TN8";
 
 const baseMetadata = buildPageMetadata({
   title: "Figit | B2B SaaS, IaaS & QR Ordering Engineering Solutions",
@@ -86,6 +87,37 @@ export default function RootLayout({
       )}
     >
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              window.gtag = gtag;
+              gtag('consent', 'default', {
+                analytics_storage: 'denied',
+                ad_storage: 'denied',
+                ad_user_data: 'denied',
+                ad_personalization: 'denied',
+                wait_for_update: 500
+              });
+              try {
+                if (window.localStorage.getItem('cookie-consent') === 'accepted') {
+                  gtag('consent', 'update', {
+                    analytics_storage: 'granted',
+                    ad_storage: 'denied',
+                    ad_user_data: 'denied',
+                    ad_personalization: 'denied'
+                  });
+                }
+              } catch (e) {}
+              gtag('js', new Date());
+            `,
+          }}
+        />
+        <script
+          async
+          src={`https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmId)}`}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

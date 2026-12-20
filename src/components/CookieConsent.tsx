@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { updateAnalyticsConsent } from "@/lib/tracking";
 
 const CONSENT_KEY = "cookie-consent";
 
@@ -34,6 +35,7 @@ export function CookieConsent() {
     } catch {
       // Ignore storage errors in restricted browsing contexts
     }
+    updateAnalyticsConsent(true);
     window.dispatchEvent(new CustomEvent("consent-granted"));
     setVisible(false);
   };
@@ -44,6 +46,8 @@ export function CookieConsent() {
     } catch {
       // Ignore storage errors in restricted browsing contexts
     }
+    updateAnalyticsConsent(false);
+    window.dispatchEvent(new CustomEvent("consent-declined"));
     setVisible(false);
   };
 
@@ -69,12 +73,14 @@ export function CookieConsent() {
               Your Privacy Choices (Cookie Consent)
             </p>
             <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-              We use essential browser storage and optional consent-gated GA4
-              analytics to evaluate traffic and improve Figit. Aligned with{" "}
+              We use essential browser storage and Google Tag Manager with{" "}
+              <strong className="text-foreground">Consent Mode v2</strong> to
+              evaluate traffic and improve Figit. Aligned with{" "}
               <strong className="text-foreground">GDPR</strong>,{" "}
               <strong className="text-foreground">CCPA</strong>, and the{" "}
-              <strong className="text-foreground">DPDP Act 2023</strong>, no
-              analytics scripts load without your explicit consent.
+              <strong className="text-foreground">DPDP Act 2023</strong>,
+              analytics cookies and storage remain denied until you grant
+              explicit consent.
             </p>
           </div>
         </div>

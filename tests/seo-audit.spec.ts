@@ -1113,36 +1113,45 @@ test.describe('Mobile Responsiveness (375x812) & Core Web Vitals', () => {
 });
 
 test.describe('Cookie Consent Gate, Blog Search & Contact Flow', () => {
-  test('GA4 is blocked until Accept All is clicked, and consent persists across reload', async ({
+  test('GTM tag loads in head with Consent Mode v2 denied by default, grants on Accept All, and persists across reload', async ({
     browser,
   }) => {
     const context = await browser.newContext();
     const page = await context.newPage();
 
-    const gaRequests: string[] = [];
-    page.on('request', (req) => {
-      const url = req.url();
-      if (url.includes('googletagmanager.com') || url.includes('google-analytics.com')) {
-        gaRequests.push(url);
-      }
-    });
-
     await page.goto('/', { waitUntil: 'load' });
     await page.waitForTimeout(300);
 
-    // No GA4 script before consent
-    const gaScriptsBefore = await page
-      .locator('script[src*="googletagmanager.com"]')
+    // GTM tag is present in <head> for Google tag verification
+    const gtmScripts = await page
+      .locator('head script[src*="googletagmanager.com/gtm.js?id=GTM-W74C8TN8"]')
       .count();
-    expect(gaScriptsBefore).toBe(0);
-    expect(gaRequests).toEqual([]);
+    expect(gtmScripts).toBe(1);
+
+    // Consent Mode v2 defaults to denied before Accept All
+    const consentBefore = await page.evaluate(() => {
+      const layer = (window as unknown as { dataLayer?: ArrayLike<unknown>[] }).dataLayer || [];
+      return layer
+        .map((entry) => (entry && typeof entry === 'object' && 'length' in entry ? Array.from(entry) : null))
+        .filter((entry): entry is unknown[] => Boolean(entry && entry[0] === 'consent'));
+    });
+    expect(consentBefore.some((e) => e[1] === 'default' && (e[2] as Record<string, unknown>)?.analytics_storage === 'denied')).toBe(true);
+    expect(consentBefore.some((e) => e[1] === 'update' && (e[2] as Record<string, unknown>)?.analytics_storage === 'granted')).toBe(false);
 
     const acceptBtn = page.getByRole('button', { name: /accept all/i });
     await expect(acceptBtn).toBeVisible();
     await acceptBtn.click();
 
     const consentVal = await page.evaluate(() => localStorage.getItem('cookie-consent'));
-    expect(consentVal).toBeTruthy();
+    expect(consentVal).toBe('accepted');
+
+    const consentAfterAccept = await page.evaluate(() => {
+      const layer = (window as unknown as { dataLayer?: ArrayLike<unknown>[] }).dataLayer || [];
+      return layer
+        .map((entry) => (entry && typeof entry === 'object' && 'length' in entry ? Array.from(entry) : null))
+        .filter((entry): entry is unknown[] => Boolean(entry && entry[0] === 'consent'));
+    });
+    expect(consentAfterAccept.some((e) => e[1] === 'update' && (e[2] as Record<string, unknown>)?.analytics_storage === 'granted')).toBe(true);
 
     // Reload and confirm consent banner does not reappear
     await page.reload({ waitUntil: 'load' });
@@ -1158,7 +1167,7 @@ test.describe('Cookie Consent Gate, Blog Search & Contact Flow', () => {
     await context.close();
   });
 
-  test('Declining cookie consent hides banner across reload and keeps GA4 disabled', async ({
+  test('Declining cookie consent hides banner across reload and keeps analytics_storage denied', async ({
     browser,
   }) => {
     const context = await browser.newContext();
@@ -1173,10 +1182,14 @@ test.describe('Cookie Consent Gate, Blog Search & Contact Flow', () => {
     await page.waitForTimeout(300);
     await expect(declineBtn).toHaveCount(0);
 
-    const gaScriptsAfterDecline = await page
-      .locator('script[src*="googletagmanager.com"]')
-      .count();
-    expect(gaScriptsAfterDecline).toBe(0);
+    const consentAfterDecline = await page.evaluate(() => {
+      const layer = (window as unknown as { dataLayer?: ArrayLike<unknown>[] }).dataLayer || [];
+      return layer
+        .map((entry) => (entry && typeof entry === 'object' && 'length' in entry ? Array.from(entry) : null))
+        .filter((entry): entry is unknown[] => Boolean(entry && entry[0] === 'consent'));
+    });
+    expect(consentAfterDecline.some((e) => e[1] === 'default' && (e[2] as Record<string, unknown>)?.analytics_storage === 'denied')).toBe(true);
+    expect(consentAfterDecline.some((e) => e[1] === 'update' && (e[2] as Record<string, unknown>)?.analytics_storage === 'granted')).toBe(false);
 
     await context.close();
   });

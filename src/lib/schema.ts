@@ -60,7 +60,8 @@ export function buildWebsiteJsonLd() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": `${SITE_URL}/#website`,
-    name: BRAND.name,
+    name: BRAND.siteName,
+    alternateName: [BRAND.name, "figit.co.in"],
     url: SITE_URL,
     publisher: {
       "@id": `${SITE_URL}/#organization`,

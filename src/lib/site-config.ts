@@ -8,6 +8,7 @@ export const SITE_URL = (
 
 export const BRAND = {
   name: "Figit",
+  siteName: "Figit",
   legalName: "Figit",
   motto: "Zero Friction. Infinite Scale.",
   foundingYear: 2026,
@@ -89,7 +90,7 @@ export function buildPageMetadata({
       title,
       description,
       url: canonicalUrl,
-      siteName: BRAND.name,
+      siteName: BRAND.siteName,
       locale: "en_US",
       images: [
         {

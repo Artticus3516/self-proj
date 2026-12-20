@@ -22,6 +22,19 @@ export function hasAnalyticsConsent(): boolean {
   }
 }
 
+export function updateAnalyticsConsent(granted: boolean): void {
+  if (typeof window === "undefined") return;
+  window.dataLayer = window.dataLayer || [];
+  if (typeof window.gtag === "function") {
+    window.gtag("consent", "update", {
+      analytics_storage: granted ? "granted" : "denied",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+    });
+  }
+}
+
 export function trackEvent(
   eventName: string,
   params?: Record<string, string | number | boolean | undefined>
