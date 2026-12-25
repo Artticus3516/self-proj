@@ -73,8 +73,8 @@ export default function BackgroundWaveWrapper() {
     window.addEventListener("keydown", mount, { once: true, passive: true });
     window.addEventListener("scroll", mount, { once: true, passive: true });
 
-    // Defer initial WebGL compilation past initial paint/TTI window to keep TBT minimal
-    timerId = globalThis.setTimeout(mount, 3500);
+    // Mount shortly after initial paint/TTI so the 3D wave appears quickly without spiking mobile TBT
+    timerId = globalThis.setTimeout(mount, 1300);
 
     return () => {
       cancelled = true;
