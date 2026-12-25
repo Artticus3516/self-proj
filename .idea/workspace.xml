@@ -46,61 +46,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0000356682509937" />
-      <entry key="S5" value="1.016630784101636" />
-      <entry key="S10" value="1.128962991876124" />
-      <entry key="S30" value="1.581459884573717" />
-      <entry key="S60" value="2.8022575996328642" />
-      <entry key="M2" value="6.148310306187148" />
-      <entry key="M5" value="11.996881781510888" />
-      <entry key="M10" value="15.404663012764686" />
-      <entry key="M15" value="16.80578931453022" />
-      <entry key="M30" value="18.463790857247513" />
-      <entry key="H1" value="19.526090279595724" />
-      <entry key="H2" value="20.187879983683043" />
-      <entry key="H4" value="20.570846064554477" />
-      <entry key="D1" value="20.9248141899035" />
-      <entry key="W1" value="20.98916292761569" />
+      <entry key="MS100" value="1.0033932677848914" />
+      <entry key="MS500" value="1.9344761348832797" />
+      <entry key="S2" value="7.364213151615179" />
+      <entry key="S5" value="11.619331579273839" />
+      <entry key="S10" value="17.120544498638914" />
+      <entry key="S30" value="37.93416377666818" />
+      <entry key="S60" value="53.3643515215447" />
+      <entry key="M2" value="66.75690514392954" />
+      <entry key="M5" value="80.55747817910125" />
+      <entry key="M10" value="87.34594625479168" />
+      <entry key="M15" value="90.00927435861554" />
+      <entry key="M30" value="93.01321621804728" />
+      <entry key="H1" value="94.78476615878624" />
+      <entry key="H2" value="95.81240402910579" />
+      <entry key="H4" value="96.38174553343278" />
+      <entry key="D1" value="96.89309050684913" />
+      <entry key="W1" value="96.9846256394667" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="1.8401474198788117E-225" />
-      <entry key="S2" value="6.549575521853296E-57" />
-      <entry key="S5" value="3.361129624657796E-23" />
-      <entry key="S10" value="5.797525010431436E-12" />
-      <entry key="S30" value="1.7964461785206358E-4" />
-      <entry key="S60" value="0.013403157010647296" />
-      <entry key="M2" value="0.11577200443391872" />
-      <entry key="M5" value="0.4221253376509528" />
-      <entry key="M10" value="0.649711734272172" />
-      <entry key="M15" value="0.7501483189043388" />
-      <entry key="M30" value="0.8661110315105901" />
-      <entry key="H1" value="0.9306508644548662" />
-      <entry key="H2" value="0.964702474576937" />
-      <entry key="H4" value="0.9821926870919667" />
-      <entry key="D1" value="0.9970098509537383" />
-      <entry key="W1" value="0.9995722874274567" />
+      <entry key="MS500" value="1.5211483518183487E-262" />
+      <entry key="S2" value="3.5119060790757796E-66" />
+      <entry key="S5" value="6.579867634638505E-27" />
+      <entry key="S10" value="8.111638326897043E-14" />
+      <entry key="S30" value="4.328819987358365E-5" />
+      <entry key="S60" value="0.0065793768605836595" />
+      <entry key="M2" value="0.08111335808967386" />
+      <entry key="M5" value="0.36613138007681933" />
+      <entry key="M10" value="0.6050879110317947" />
+      <entry key="M15" value="0.715394588839309" />
+      <entry key="M30" value="0.8458100193538195" />
+      <entry key="H1" value="0.919679302449402" />
+      <entry key="H2" value="0.9589991149367135" />
+      <entry key="H4" value="0.9792850018951136" />
+      <entry key="D1" value="0.9965173180707093" />
+      <entry key="W1" value="0.9995017298087793" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.4059726879988669E-6" />
-      <entry key="MS500" value="0.06754533762745947" />
-      <entry key="S2" value="0.5098338241707789" />
-      <entry key="S5" value="0.7802667969515465" />
-      <entry key="S10" value="1.0023995640173018" />
-      <entry key="S30" value="1.5361754131307086" />
-      <entry key="S60" value="2.786790479375622" />
-      <entry key="M2" value="6.24016760387138" />
-      <entry key="M5" value="12.40233837709449" />
-      <entry key="M10" value="16.043883910094934" />
-      <entry key="M15" value="17.5483503742331" />
-      <entry key="M30" value="19.3257764352899" />
-      <entry key="H1" value="20.454587804133983" />
-      <entry key="H2" value="21.15148200486047" />
-      <entry key="H4" value="21.552482418786987" />
-      <entry key="D1" value="21.92173045576806" />
-      <entry key="W1" value="21.988721824407133" />
+      <entry key="MS100" value="0.5580028286403119" />
+      <entry key="MS500" value="1.7872235765230755" />
+      <entry key="S2" value="7.27636915023892" />
+      <entry key="S5" value="11.568907052732778" />
+      <entry key="S10" value="17.077658414680577" />
+      <entry key="S30" value="37.88228479655553" />
+      <entry key="S60" value="53.32592337704734" />
+      <entry key="M2" value="66.80203419923245" />
+      <entry key="M5" value="80.90032998994249" />
+      <entry key="M10" value="87.93664337271098" />
+      <entry key="M15" value="90.71430460886263" />
+      <entry key="M30" value="93.85340861786727" />
+      <entry key="H1" value="95.70151685008418" />
+      <entry key="H2" value="96.76990730107826" />
+      <entry key="H4" value="97.36027450865188" />
+      <entry key="D1" value="97.8894806745635" />
+      <entry key="W1" value="97.9841091766008" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -126,38 +126,38 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ASKED_MARK_IGNORED_FILES_AS_EXCLUDED&quot;: &quot;true&quot;,
-    &quot;ASKED_SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
-    &quot;copilot.chat.legacySessionMetadata.migrated&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;javascript.preferred.runtime.type.id&quot;: &quot;node&quot;,
-    &quot;js.debugger.nextJs.config.created.client&quot;: &quot;true&quot;,
-    &quot;js.debugger.nextJs.config.created.server&quot;: &quot;true&quot;,
-    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/aarav/WebstormProjects/self-proj/src/app&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
-    &quot;ts.external.directory.path&quot;: &quot;C:\\Users\\aarav\\WebstormProjects\\self-proj\\node_modules\\typescript\\lib&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ASKED_MARK_IGNORED_FILES_AS_EXCLUDED": "true",
+    "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "copilot.chat.legacySessionMetadata.migrated": "true",
+    "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
+    "javascript.preferred.runtime.type.id": "node",
+    "js.debugger.nextJs.config.created.client": "true",
+    "js.debugger.nextJs.config.created.server": "true",
+    "junie.onboarding.icon.badge.shown": "true",
+    "last_opened_file_path": "C:/Users/aarav/WebstormProjects/self-proj/src/app",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "to.speed.mode.migration.done": "true",
+    "ts.external.directory.path": "C:\\Users\\aarav\\GitHub\\self-proj\\node_modules\\typescript\\lib",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\aarav\WebstormProjects\self-proj\src\app" />

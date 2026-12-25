@@ -73,11 +73,11 @@ export default function Home() {
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6 pb-24 space-y-24">
         {/* ── Hero Section (Original Centered FIGIT Layout) ─────────────── */}
-        <section className="min-h-screen flex flex-col items-center justify-center text-center max-w-4xl mx-auto gap-6 pt-24 pb-12">
-          <p className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-border bg-card/80 backdrop-blur-md text-xs font-mono tracking-wider text-muted-foreground uppercase">
-            <span>Founded {BRAND.foundingYear}</span>
+        <section className="min-h-screen flex flex-col items-center justify-start sm:justify-center text-center max-w-4xl mx-auto gap-5 sm:gap-6 pt-24 pb-12">
+          <p className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 max-w-full px-3 sm:px-3.5 py-1.5 rounded-full border border-border bg-card/80 backdrop-blur-md text-[11px] sm:text-xs font-mono tracking-wider text-muted-foreground uppercase">
+            <span className="whitespace-nowrap">Founded {BRAND.foundingYear}</span>
             <span aria-hidden="true">·</span>
-            <span>{BRAND.motto}</span>
+            <span className="whitespace-nowrap">{BRAND.motto}</span>
           </p>
 
           <h1 className="text-6xl sm:text-7xl md:text-8xl font-extrabold tracking-tighter bg-clip-text text-transparent bg-gradient-to-br from-foreground via-foreground-secondary to-muted-foreground drop-shadow-sm select-none">

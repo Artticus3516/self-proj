@@ -58,63 +58,64 @@ export function CookieConsent() {
   return (
     <div
       id="cookie-consent-banner"
-      className="fixed bottom-4 left-4 right-4 z-[9000] md:bottom-6 md:left-auto md:right-6 md:max-w-md"
+      className="fixed bottom-0 inset-x-0 z-[9000] sm:bottom-5 sm:left-auto sm:right-5 sm:max-w-md"
       role="dialog"
       aria-modal="true"
       aria-label="Cookie consent"
     >
-      <div className="rounded-2xl border border-border bg-popover/95 backdrop-blur-xl px-5 py-4 shadow-2xl text-popover-foreground">
-        <div className="flex items-start gap-3 mb-3">
-          <span className="mt-0.5 text-lg" aria-hidden="true">
-            🍪
-          </span>
-          <div>
-            <p className="text-sm font-semibold text-foreground">
-              Your Privacy Choices (Cookie Consent)
-            </p>
-            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-              We use essential browser storage and Google Tag Manager with{" "}
-              <strong className="text-foreground">Consent Mode v2</strong> to
-              evaluate traffic and improve Figit. Aligned with{" "}
-              <strong className="text-foreground">GDPR</strong>,{" "}
-              <strong className="text-foreground">CCPA</strong>, and the{" "}
-              <strong className="text-foreground">DPDP Act 2023</strong>,
-              analytics cookies and storage remain denied until you grant
-              explicit consent.
-            </p>
-          </div>
+      <div className="rounded-t-xl sm:rounded-2xl border-t sm:border border-border bg-popover/95 backdrop-blur-xl px-3 py-1.5 sm:px-5 sm:py-4 shadow-2xl text-popover-foreground flex items-center justify-between gap-2.5 sm:block">
+        <div className="min-w-0 sm:mb-3">
+          <p className="text-[11px] leading-tight text-muted-foreground sm:hidden">
+            <strong className="text-foreground font-semibold">Cookies</strong>{" "}
+            (Consent Mode v2) ·{" "}
+            <Link
+              href="/privacy"
+              className="hover:text-foreground underline underline-offset-2"
+            >
+              Privacy
+            </Link>{" "}
+            ·{" "}
+            <Link
+              href="/cookies"
+              className="hover:text-foreground underline underline-offset-2"
+            >
+              Policy
+            </Link>
+          </p>
+          <p className="hidden sm:block text-xs leading-relaxed text-muted-foreground">
+            <strong className="text-foreground font-semibold">
+              Privacy &amp; Cookies:
+            </strong>{" "}
+            Analytics (<strong className="text-foreground">Consent Mode v2</strong>
+            ) stay denied until you consent (GDPR, CCPA &amp; DPDP Act 2023).{" "}
+            <Link
+              href="/privacy"
+              className="hover:text-foreground underline underline-offset-2 transition-colors"
+            >
+              Privacy
+            </Link>{" "}
+            ·{" "}
+            <Link
+              href="/cookies"
+              className="hover:text-foreground underline underline-offset-2 transition-colors"
+            >
+              Cookies
+            </Link>
+          </p>
         </div>
 
-        <div className="mb-4 flex gap-3 text-xs text-muted-foreground">
-          <Link
-            href="/privacy"
-            className="hover:text-foreground underline underline-offset-2 transition-colors py-1"
-          >
-            Privacy Policy
-          </Link>
-          <span aria-hidden="true" className="py-1">
-            ·
-          </span>
-          <Link
-            href="/cookies"
-            className="hover:text-foreground underline underline-offset-2 transition-colors py-1"
-          >
-            Cookie Policy
-          </Link>
-        </div>
-
-        <div className="flex gap-2">
+        <div className="flex items-center gap-1.5 shrink-0 sm:grid sm:grid-cols-2 sm:gap-2">
           <button
             type="button"
             onClick={handleReject}
-            className="flex-1 min-h-[44px] rounded-xl border border-border bg-secondary px-4 py-2.5 text-xs font-medium text-secondary-foreground transition-colors hover:bg-muted cursor-pointer"
+            className="min-h-[44px] min-w-[44px] rounded-xl border border-border bg-secondary px-3 py-2 text-xs font-medium text-secondary-foreground transition-colors hover:bg-muted cursor-pointer whitespace-nowrap"
           >
-            Reject All (Decline)
+            Reject
           </button>
           <button
             type="button"
             onClick={handleAccept}
-            className="flex-1 min-h-[44px] rounded-xl bg-primary hover:bg-primary-hover px-4 py-2.5 text-xs font-semibold text-primary-foreground transition-colors shadow-sm cursor-pointer"
+            className="min-h-[44px] min-w-[44px] rounded-xl bg-primary hover:bg-primary-hover px-3 py-2 text-xs font-semibold text-primary-foreground transition-colors shadow-sm cursor-pointer whitespace-nowrap"
           >
             Accept All
           </button>

@@ -7,8 +7,35 @@ const BackgroundWave = dynamic(() => import("./BackgroundWave"), {
   ssr: false,
 });
 
+function canCreateWebGLContext(): boolean {
+  if (typeof window === "undefined") return false;
+  if (!("WebGLRenderingContext" in window)) return false;
+
+  try {
+    const canvas = document.createElement("canvas");
+    const attrs: WebGLContextAttributes = {
+      alpha: true,
+      antialias: true,
+      powerPreference: "default",
+      failIfMajorPerformanceCaveat: false,
+    };
+    const gl =
+      (canvas.getContext("webgl2", attrs) as WebGL2RenderingContext | null) ||
+      (canvas.getContext("webgl", attrs) as WebGLRenderingContext | null) ||
+      (canvas.getContext("experimental-webgl", attrs) as WebGLRenderingContext | null);
+
+    if (!gl) return false;
+    if (typeof gl.isContextLost === "function" && gl.isContextLost()) {
+      return false;
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export default function BackgroundWaveWrapper() {
-  const [mounted, setMounted] = useState(false);
+  const [shouldRenderWebGL, setShouldRenderWebGL] = useState(false);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -18,18 +45,51 @@ export default function BackgroundWaveWrapper() {
     ).matches;
     if (prefersReducedMotion) return;
 
-    if (typeof window.requestIdleCallback === "function") {
-      const id = window.requestIdleCallback(() => setMounted(true), {
-        timeout: 2000,
-      });
-      return () => window.cancelIdleCallback(id);
-    }
+    const connection = (
+      navigator as Navigator & { connection?: { saveData?: boolean } }
+    ).connection;
+    if (connection?.saveData) return;
 
-    const timer = globalThis.setTimeout(() => setMounted(true), 1200);
-    return () => globalThis.clearTimeout(timer);
+    if (!canCreateWebGLContext()) return;
+
+    let cancelled = false;
+    let timerId: ReturnType<typeof setTimeout> | null = null;
+
+    const mount = () => {
+      if (cancelled) return;
+      cancelled = true;
+      if (timerId !== null) clearTimeout(timerId);
+      cleanupListeners();
+      setShouldRenderWebGL(true);
+    };
+
+    const cleanupListeners = () => {
+      window.removeEventListener("pointerdown", mount);
+      window.removeEventListener("keydown", mount);
+      window.removeEventListener("scroll", mount);
+    };
+
+    window.addEventListener("pointerdown", mount, { once: true, passive: true });
+    window.addEventListener("keydown", mount, { once: true, passive: true });
+    window.addEventListener("scroll", mount, { once: true, passive: true });
+
+    // Defer initial WebGL compilation past initial paint/TTI window to keep TBT minimal
+    timerId = globalThis.setTimeout(mount, 3500);
+
+    return () => {
+      cancelled = true;
+      if (timerId !== null) clearTimeout(timerId);
+      cleanupListeners();
+    };
   }, []);
 
-  if (!mounted) return null;
-
-  return <BackgroundWave />;
+  return (
+    <>
+      <div
+        className="fixed inset-0 -z-20 pointer-events-none bg-background bg-dotted-fallback transition-colors duration-700"
+        aria-hidden="true"
+      />
+      {shouldRenderWebGL && <BackgroundWave />}
+    </>
+  );
 }
