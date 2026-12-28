@@ -64,7 +64,7 @@ const ABOUT_FAQS = [
   {
     question: "Who is Figit and when was the company founded?",
     answer:
-      "Figit is a global remote-first B2B technology and software engineering company founded in 2026. Guided by our motto, Zero Friction. Infinite Scale., we deliver IaaS cloud infrastructure, multi-tenant SaaS engineering, custom web apps, workflow automation, MVP builds, technical SEO, and our flagship Figit Table QR ordering platform.",
+      "Figit is a global remote-first B2B technology and software engineering company founded in 2026 by Arvind Khatter. Guided by our motto, Zero Friction. Infinite Scale., we deliver IaaS cloud infrastructure, multi-tenant SaaS engineering, custom web apps, workflow automation, MVP builds, technical SEO, and our flagship Figit Table QR ordering platform.",
   },
   {
     question: "Where does Figit operate?",
@@ -105,8 +105,8 @@ export default function AboutPage() {
           </h1>
           <div className="rounded-2xl border border-border bg-card/80 backdrop-blur-xl p-5 sm:p-6 mt-6 space-y-3">
             <p className="text-base sm:text-lg leading-relaxed text-foreground-secondary">
-              Founded in {BRAND.foundingYear}, {BRAND.name} is a global
-              remote-first B2B technology company architecting cloud
+              Founded in {BRAND.foundingYear} by {BRAND.founder}, {BRAND.name} is
+              a global remote-first B2B technology company architecting cloud
               infrastructure, multi-tenant SaaS platforms, custom web software,
               and automated operational workflows.
             </p>

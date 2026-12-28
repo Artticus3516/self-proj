@@ -13,6 +13,8 @@ export const BRAND = {
   motto: "Zero Friction. Infinite Scale.",
   foundingYear: 2026,
   foundingDate: "2026-01-01",
+  founder: "Arvind Khatter",
+  gstNumber: "07RQPKK4464J1ZV",
   areaServed: "Worldwide",
   operatingModel: "Global Remote-First B2B Technology & SaaS Engineering",
   contactEmail:

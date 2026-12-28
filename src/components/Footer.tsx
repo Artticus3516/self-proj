@@ -197,9 +197,11 @@ export function Footer() {
         <div className="h-px bg-border mb-6" />
 
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-          <p className="font-mono text-xs text-muted-foreground tracking-wide">
-            © {BRAND.foundingYear} {BRAND.name}. All rights reserved.
-          </p>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 font-mono text-xs text-muted-foreground tracking-wide">
+            <p>© {BRAND.foundingYear} {BRAND.name}. All rights reserved.</p>
+            <span className="hidden sm:inline" aria-hidden="true">·</span>
+            <p>GSTIN: {BRAND.gstNumber}</p>
+          </div>
           <p className="font-mono text-xs text-muted-foreground tracking-wide">
             {BRAND.motto}
           </p>
