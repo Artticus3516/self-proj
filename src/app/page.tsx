@@ -14,6 +14,8 @@ export const metadata: Metadata = buildPageMetadata({
     "Figit Table",
     "B2B SaaS engineering",
     "IaaS cloud architecture",
+    "B2B IT services",
+    "B2B solutions",
     "custom web development",
     "workflow automation",
     "MVP software development",
@@ -25,44 +27,44 @@ const SERVICE_PILLARS = [
   {
     title: "Infrastructure as a Service (IaaS)",
     summary:
-      "Multi-region cloud topologies, Kubernetes orchestration, CI/CD pipelines, and automated failover built for 99.99% uptime.",
-    href: "/blog/iaas-cloud-infrastructure-high-availability",
-    cta: "Read our IaaS high-availability blueprint",
+      "Multi-region cloud topologies, Kubernetes orchestration, CI/CD pipelines, and automated failover built for 99.99% target availability.",
+    href: "/services/iaas-cloud-architecture",
+    cta: "Explore IaaS cloud architecture",
   },
   {
     title: "Multi-Tenant SaaS Engineering",
     summary:
       "Production software platforms featuring tenant isolation, row-level PostgreSQL security, real-time APIs, and predictable billing telemetry.",
-    href: "/blog/multi-tenant-saas-engineering-architecture",
-    cta: "Explore multi-tenant SaaS architecture",
+    href: "/services/saas-engineering",
+    cta: "Explore multi-tenant SaaS engineering",
   },
   {
     title: "Custom Web Development & Interactive UI",
     summary:
-      "Next.js App Router applications, accessible design systems, and WebGL surfaces engineered for sub-2.5s LCP and zero layout shift.",
-    href: "/services",
-    cta: "Review web engineering capabilities",
+      "Next.js App Router applications, accessible design systems, and GPU-offloaded WebGL surfaces engineered for fast LCP and zero layout shift.",
+    href: "/services/custom-web-development",
+    cta: "Explore custom web development",
   },
   {
     title: "Business Workflow Automation",
     summary:
       "Event-driven integrations connecting CRM, ERP, billing, and kitchen or operations queues to eliminate manual handoffs.",
-    href: "/blog/business-workflow-automation-guide",
-    cta: "Read the workflow automation guide",
+    href: "/services/workflow-automation",
+    cta: "Explore workflow automation services",
   },
   {
     title: "B2B MVP Software Development",
     summary:
       "Focused 4-to-8-week product launches built on clean schemas and automated tests so early traction scales without rewrites.",
-    href: "/blog/mvp-development-for-b2b-startups",
-    cta: "Plan your B2B MVP build",
+    href: "/services/mvp-development",
+    cta: "Explore B2B MVP development",
   },
   {
     title: "Technical SEO, GEO & AEO",
     summary:
       "Semantic HTML, schema.org JSON-LD, crawl optimization, and AI-answer readiness designed to capture high-intent B2B search demand.",
-    href: "/blog/technical-seo-geo-aeo-b2b-saas",
-    cta: "Learn technical SEO & GEO patterns",
+    href: "/services/technical-seo-geo-aeo",
+    cta: "Explore technical SEO, GEO & AEO",
   },
 ];
 
@@ -85,10 +87,10 @@ export default function Home() {
           </h1>
 
           <p className="hero-description text-foreground-secondary text-lg md:text-xl max-w-2xl leading-relaxed font-light tracking-wide">
-            {BRAND.name} is a global remote-first B2B technology company founded
-            in {BRAND.foundingYear}. We engineer resilient IaaS cloud systems,
+            {BRAND.name} is a global remote-first B2B IT services company
+            delivering scalable B2B solutions—from resilient IaaS cloud systems,
             multi-tenant SaaS platforms, custom web applications, workflow
-            automation, MVPs, technical SEO, and{" "}
+            automation, MVPs, and technical SEO to{" "}
             <Link
               href="/figit-table"
               className="text-foreground underline underline-offset-4 hover:text-primary transition-colors font-normal"

@@ -196,8 +196,8 @@ export default function ServicesPage() {
             {BRAND.name} Service Catalogue · {BRAND.motto}
           </p>
           <h1 className="font-extrabold tracking-tight text-foreground">
-            FIGIT — B2B SaaS, Cloud Infrastructure, Web, Automation &amp; SEO
-            Services
+            FIGIT — B2B IT Services &amp; Solutions: SaaS, IaaS, Web, Automation
+            &amp; SEO
           </h1>
           <p className="text-base sm:text-lg leading-relaxed text-muted-foreground">
             Founded in {BRAND.foundingYear}, Figit partners with remote-first B2B

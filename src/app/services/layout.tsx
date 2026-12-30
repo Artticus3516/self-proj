@@ -11,10 +11,12 @@ const DESCRIPTION =
   "Partner with Figit for IaaS cloud, multi-tenant SaaS engineering, custom web apps, MVP builds, automation, and technical SEO. Request a tech brief today.";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "B2B Tech Services: SaaS, IaaS, Automation & SEO | Figit",
+  title: "B2B IT Services & Solutions: SaaS, IaaS & SEO | Figit",
   description: DESCRIPTION,
   path: "/services",
   keywords: [
+    "B2B IT services",
+    "B2B solutions",
     "B2B SaaS engineering services",
     "IaaS cloud infrastructure",
     "custom web development",
