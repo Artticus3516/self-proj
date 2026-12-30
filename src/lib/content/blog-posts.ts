@@ -210,6 +210,11 @@ export const BLOG_POSTS: readonly ArticleDocument[] = [
         context: "Deep dive into HMAC signed tokens, price validation, and rate limiting.",
       },
       {
+        label: "Restaurant QR Ordering Software Comparison",
+        href: "/figit-table/restaurant-qr-ordering-software-comparison",
+        context: "Compare static PDFs, marketplaces, POS add-ons, and Figit Table.",
+      },
+      {
         label: "Figit B2B Software & Cloud Services",
         href: "/services",
         context: "Learn how Figit engineers custom SaaS, web platforms, and automation.",

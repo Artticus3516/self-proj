@@ -210,6 +210,73 @@ export default function AboutPage() {
           </div>
         </section>
 
+        {/* ── Methodology & Claim Basis ────────────────────────────────── */}
+        <section className="space-y-6">
+          <div className="space-y-2 max-w-2xl">
+            <p className="font-mono text-xs tracking-[0.25em] text-muted-foreground uppercase">
+              Transparency &amp; Proof
+            </p>
+            <h2 className="font-bold tracking-tight text-foreground">
+              Methodology Behind Our Key Benchmarks
+            </h2>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              We label architectural targets, scoping commitments, and operational
+              estimates transparently so B2B teams can evaluate Figit on verifiable
+              engineering foundations.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="rounded-2xl border border-border bg-card/75 backdrop-blur-xl p-5 space-y-2">
+              <h3 className="text-sm font-semibold text-foreground">
+                99.99% Target Availability
+              </h3>
+              <p className="text-xs sm:text-sm leading-relaxed text-muted-foreground">
+                An architectural design target (not a blanket SLA guarantee)
+                pursued via multi-AZ failover, automated health checks, and
+                rollback-safe CI/CD pipelines.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-border bg-card/75 backdrop-blur-xl p-5 space-y-2">
+              <h3 className="text-sm font-semibold text-foreground">
+                &lt; 48h Technical Scope
+              </h3>
+              <p className="text-xs sm:text-sm leading-relaxed text-muted-foreground">
+                Applies to standard B2B intake briefs submitted via{" "}
+                <Link
+                  href="/contact"
+                  className="text-foreground underline underline-offset-4 hover:text-primary"
+                >
+                  /contact
+                </Link>
+                , delivering written architecture notes, failure domains, and
+                milestone estimates.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-border bg-card/75 backdrop-blur-xl p-5 space-y-2">
+              <h3 className="text-sm font-semibold text-foreground">
+                Figit Table Comparison &amp; ROI
+              </h3>
+              <p className="text-xs sm:text-sm leading-relaxed text-muted-foreground">
+                Evaluated on verifiable architectural capabilities—see our{" "}
+                <Link
+                  href="/figit-table/restaurant-qr-ordering-software-comparison"
+                  className="text-foreground underline underline-offset-4 hover:text-primary"
+                >
+                  QR ordering software comparison
+                </Link>{" "}
+                and{" "}
+                <Link
+                  href="/figit-table/qr-ordering-roi-and-pos-workflow"
+                  className="text-foreground underline underline-offset-4 hover:text-primary"
+                >
+                  ROI workflow breakdown
+                </Link>
+                .
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* ── CTA ──────────────────────────────────────────────────────── */}
         <section className="rounded-2xl border border-border bg-card/85 backdrop-blur-xl p-8 sm:p-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div className="space-y-2 max-w-xl">

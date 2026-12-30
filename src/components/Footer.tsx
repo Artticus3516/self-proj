@@ -31,6 +31,10 @@ const FOOTER_COLUMNS = [
         href: "/figit-table/secure-qr-table-ordering-architecture",
       },
       {
+        label: "QR Software Comparison",
+        href: "/figit-table/restaurant-qr-ordering-software-comparison",
+      },
+      {
         label: "Restaurant QR Ordering Guide",
         href: "/blog/qr-code-ordering-system-for-restaurants-guide",
       },

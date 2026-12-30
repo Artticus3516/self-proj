@@ -56,12 +56,68 @@ export const SITE_ROUTES: readonly SiteRouteEntry[] = [
     lastModified: "2026-12-18",
   },
   {
+    path: "/figit-table/restaurant-qr-ordering-software-comparison",
+    label: "Restaurant QR Ordering Software Comparison",
+    category: "figit-table-cluster",
+    priority: 0.9,
+    changeFrequency: "monthly",
+    lastModified: "2026-12-30",
+  },
+  {
     path: "/services",
     label: "Services",
     category: "pillar",
     priority: 0.9,
     changeFrequency: "weekly",
-    lastModified: "2026-12-18",
+    lastModified: "2026-12-30",
+  },
+  {
+    path: "/services/saas-engineering",
+    label: "Multi-Tenant SaaS Engineering",
+    category: "pillar",
+    priority: 0.85,
+    changeFrequency: "monthly",
+    lastModified: "2026-12-30",
+  },
+  {
+    path: "/services/iaas-cloud-architecture",
+    label: "IaaS & Cloud Architecture",
+    category: "pillar",
+    priority: 0.85,
+    changeFrequency: "monthly",
+    lastModified: "2026-12-30",
+  },
+  {
+    path: "/services/mvp-development",
+    label: "B2B MVP Development",
+    category: "pillar",
+    priority: 0.85,
+    changeFrequency: "monthly",
+    lastModified: "2026-12-30",
+  },
+  {
+    path: "/services/workflow-automation",
+    label: "Business Workflow Automation",
+    category: "pillar",
+    priority: 0.85,
+    changeFrequency: "monthly",
+    lastModified: "2026-12-30",
+  },
+  {
+    path: "/services/custom-web-development",
+    label: "Custom Web Development",
+    category: "pillar",
+    priority: 0.85,
+    changeFrequency: "monthly",
+    lastModified: "2026-12-30",
+  },
+  {
+    path: "/services/technical-seo-geo-aeo",
+    label: "Technical SEO, GEO & AEO",
+    category: "pillar",
+    priority: 0.85,
+    changeFrequency: "monthly",
+    lastModified: "2026-12-30",
   },
   {
     path: "/about",
@@ -165,6 +221,16 @@ export const FIGIT_TABLE_SLUGS = [
   "menuless-ordering-for-cafes",
   "qr-ordering-roi-and-pos-workflow",
   "secure-qr-table-ordering-architecture",
+  "restaurant-qr-ordering-software-comparison",
+] as const;
+
+export const SERVICE_SLUGS = [
+  "saas-engineering",
+  "iaas-cloud-architecture",
+  "mvp-development",
+  "workflow-automation",
+  "custom-web-development",
+  "technical-seo-geo-aeo",
 ] as const;
 
 export const BLOG_SLUGS = [
